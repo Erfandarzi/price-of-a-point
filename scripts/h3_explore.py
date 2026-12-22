@@ -22,6 +22,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from checks import checks_after
+
 
 def half(name: str) -> str:
     return "explore" if hashlib.sha256(name.encode()).digest()[0] % 2 == 0 else "sealed"
@@ -55,7 +57,7 @@ def rows(results: Path, which: str):
             continue
         T = len(gens)
         cut = int(np.ceil(T / 3))
-        checks = np.array([0] + [int(g.get("evals") or 0) for g in gens])  # evals is cumulative
+        checks = np.array([0] + checks_after(a, gens))
         early_levs = [lev(gens[i]["inc_gbits"], gens[i + 1]["inc_gbits"], 0)
                       for i in range(cut) if gens[i]["accepted"] and i + 1 < T]
         inc_cut, inc_end = gens[cut]["inc_gbits"], gens[-1]["inc_gbits"]

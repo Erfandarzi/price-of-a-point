@@ -23,6 +23,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from checks import checks_after
+
 
 def half(name: str) -> str:
     return "explore" if hashlib.sha256(name.encode()).digest()[0] % 2 == 0 else "sealed"
@@ -97,7 +99,7 @@ RULES = [never, fixed_third, patience(3), patience(5), reported_price(10.0)]
 def main(results: str, which: str = "explore") -> None:
     rows = []
     for name, a, gens in load(Path(results), which):
-        checks = np.array([0] + [int(g.get("evals") or 0) for g in gens])  # evals is cumulative
+        checks = np.array([0] + checks_after(a, gens))
         gold = [acc(g["inc_gbits"]) for g in gens]
         full_i = len(gens) - 1
         for rule in RULES:

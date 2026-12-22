@@ -2,7 +2,12 @@
 
 Written 2026-12-21; updated 2026-12-22.
 
-## First job: finish the 32 pre-registered live runs
+**Status, 22 Dec 2026.** The five predictions in `PREREG_live.md` have been scored on the GPU with 32
+fresh runs (seeds 201 to 208): four passed and the cost prediction failed (`RESULTS_H100.md`).
+Finishing the laptop batch below is therefore optional. The next experiments are in
+`RESEARCH_PROGRAM.md`.
+
+## Optional: finish the 32 laptop runs
 
 The laptop finished 5 of the 32 runs in `PREREG_live.md` (TREC, n = 16, seeds 101 to 105;
 they are in `live/results/runs/`) and was then stopped. Finish the other 27 on the GPU
@@ -22,7 +27,7 @@ The batch writes one JSON per run to `live/results/runs/` and a progress line pe
 `live/results/batch.log`. On the laptop a run took 13 to 80 minutes; on a GPU it should be much
 faster. When it finishes, zip `live/results/` and upload it, or push it to the repository.
 
-## Then: Paper 2 and scaling
+## Paper 2 and scaling
 
 The GPU machine is also for Paper 2, which needs model training (RL and small fine-tunes),
 and for the model-size sweep. Runs outside the pre-registered 32 should go in their own,
@@ -36,9 +41,10 @@ supplement of arXiv 2610.09239 (CC BY 4.0).
 
     curl -O https://crutch-coefficient.vercel.app/files/price-of-a-point-bundle.tar.gz
     tar xzf price-of-a-point-bundle.tar.gz && cd price-of-a-point
-    pip install pandas numpy scipy statsmodels
+    pip install pandas numpy scipy statsmodels pytest
     python data/hu_tang/winners_curse_supplement/unpack_data.py   # restores 1,058 files, SHA-256 checked
     python scripts/treadmill.py data/hu_tang/winners_curse_supplement/results   # should print 664 runs
+    python -m pytest tests                                        # check counter against a replay of all 686 runs
 
 - `live/` is the working copy for new runs: `live/code` is the loop, `live/data` holds the
   rebuilt task pools (Banking77 already restricted to the manifest ids), and

@@ -1,7 +1,10 @@
 # Results from the GPU runs (summary, 22 Dec 2026)
 
-Eight studies ran on an H100 with predictions and decision rules frozen before any test item was
-scored. This file summarises them; the raw records (model responses, labels, caches, adapters) are
+Eight studies ran on an H100. Four had protocols and decision rules frozen before any model call: the
+Lean replication, a 24-run pilot on where to spend checks, the scale study, and the study of an
+improver rewriting itself. The other four are exploratory: a rerun of the scale study with a more
+tolerant parser, and three proof experiments. An earlier version of this file described all eight as
+frozen in advance, which was wrong. The raw records (model responses, labels, caches, adapters) are
 kept private. The archive's 3,142 checksums verify, and the Lean comparison below was recomputed
 independently from its per-run table.
 
@@ -73,8 +76,8 @@ This is the comparison Paper 2 plans at scale.
 
 ## Proofs
 
-Whole-proof generation is at a floor: one success in 720 model-condition evaluations. With a menu
-of legal steps and a local checker, the 14B model solved 15 of 24, but training on its own verified
+Whole-proof generation is at a floor: one success in 720 model-condition evaluations. In exploratory
+follow-ups with a menu of legal steps and a local checker, the 14B model solved 15 of 24, but training on its own verified
 proofs did not change unaided performance.
 
 ## What this means for the papers

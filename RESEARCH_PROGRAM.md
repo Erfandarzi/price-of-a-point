@@ -1,7 +1,7 @@
 # Does self-improvement compound? A research program
 
 Written 22 Dec 2026, after the public-log analysis (`RESULTS.md`, `RESULTS_DEEP.md`) and eight
-pre-registered GPU studies (`RESULTS_H100.md`). This file is the plan for the next round of
+GPU studies, four of them pre-registered (`RESULTS_H100.md`). This file is the plan for the next round of
 experiments. Each study below is written so that it can be run from this repository, has a
 prediction that can fail, and turns into a named method or a law if it holds.
 
@@ -22,7 +22,7 @@ bloating and fooling itself?
 | **Acceleration** *α* | on a fresh task family, the checks a generation-*t* improver needs to gain *k* real points, divided by the checks the generation-0 improver needs; *α* < 1 means the improver got better at improving | recursion, the defining property of RSI |
 
 The first four have now been measured on five public systems and three new GPU studies, and they
-agree: real gains mostly arrive early and then cost 10–17 times more per point on TREC, instructions grow about 24×,
+agree: real gains mostly arrive early and then cost 8–16 times more per point on TREC, instructions grow about 24×,
 loops overstate their gains, and the one reliable lever is re-testing on fresh items with the
 starting version kept as a fallback. The fifth, acceleration, has never been measured properly by
 anyone. Measuring it, and pricing the alternatives to prompt loops, is what makes this

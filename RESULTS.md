@@ -6,18 +6,29 @@ half (338) and a sealed half (348). Predictions for the sealed half were written
 `PREREG_sealed_half.md` before it was opened, and are scored below exactly as written.
 Scripts are in `scripts/`; per-run and per-update tables in `results/`.
 
-**Correction, 22 Dec 2026.** The released records store `evals` as a running total of checks,
-and four scripts (`hu_tang_measures.py`, `stopping_rules.py`, `lean_offline.py`,
-`h3_explore.py`) summed it again every generation, so later checks were counted many times.
-An independent audit of the GPU replication found this; the scripts are fixed and every number
-below that involves checks has been recomputed. The corrected values are smaller savings and a
-smaller late price; the direction of every confirmed finding is unchanged. Old values, for the
-record: TREC late price 38–61× (now 10–17×), patience stop saving 78% (now 58%), price-based stop
-43% (now 25%), Lean 25% of checks (now 71%). The equal-budget comparison S2 is withdrawn: with
-correct counts the 16-item runs never reach 2,000 checks, so the budgets it compared did not
-exist. Carrying cost, inflation, the treadmill and every held-out gain are unaffected.
+**Correction, 22 Dec 2026.** We misread the released check counter, `evals`, in two ways. It is a
+running total, and four scripts summed it again every generation, so later checks were counted
+many times; an independent audit of the GPU replication found this. It also leaves one cost out.
+In 396 of the 686 runs the editor studies mistakes on a separate pool of labelled items, and the
+calls that score each version on that pool are not in the counter. `scripts/checks.py` now handles
+both, `tests/test_checks.py` matches it against a replay of the released loop in every generation
+of all 686 runs, and every number below that involves checks has been recomputed.
 
-## Confirmed on the sealed half
+| Quantity | First published | After the first fix | Now |
+|---|---|---|---|
+| TREC late price, sealed half | 38–61× | 10–17× | 8–16× |
+| Settings where the late price is at least 10× (P2) | 7 of 9 | 7 of 9 | 5 of 9 |
+| Checks saved by the patience stop (S1) | 78% | 58% | 53% |
+| Checks saved by the price-based stop | 43% | 25% | 22% |
+| Lean, share of the standard loop's checks | 25% | 71% | 71% |
+| Re-testing every kept version, same share | 103% | 133% | 127% |
+
+One verdict changes. S1 needed a saving of at least 70% and therefore fails; it should have been
+marked as failed at the first fix. The equal-budget comparison S2 stays withdrawn, and H3, whose
+coefficient the first fix had left at its old value, is still null. Carrying cost, inflation, the
+treadmill and every held-out gain are unaffected.
+
+## Tested on the sealed half
 
 **Carrying cost (P3, passes).** Greedy loops grow their instruction a median 23.9-fold
 (exploration: 9–29-fold by task). 15% of sealed runs end with a longer prompt and a lower
@@ -26,15 +37,16 @@ each held-out point added a median 10.2 prompt tokens to every future query (95%
 Still to check: the added tokens as a share of each query's full input, which includes the
 label list and the message.
 
-**The price of a real point rises steeply after the first third of the budget.** On TREC it
-holds in every configuration on both halves: 83–89% of the final held-out gain arrives in the
-first third of generations, and each further held-out point then costs 10–17 times as many
-verified checks (sealed half; exploration 10–18 times). Over all tasks the pre-registered
-predictions held in 7 of 9 configurations for both P1 (gains early) and P2 (price at least
-10 times higher). They were stated for every configuration, so **both strictly fail**. The
-misses: GSM8K with 256 selection items (7 runs; only 33% of the gain early, price about the same
-early and late), and Banking77 with 16 items (71% of the gain early and a 5-fold price rise,
-against a total gain of +0.4 points, which is within noise).
+**The price of a real point rises steeply after the first third of the budget.** On TREC the gains
+come early in every configuration on both halves: on the sealed half 83–89% of the final held-out
+gain arrives in the first third of generations, and each further held-out point then costs 8–16
+times as many verified checks (exploration 6–17 times, with no later gain at all in one setting).
+Over all tasks, P1 (gains early) held in 7 of 9 configurations and P2 (price at least 10 times
+higher) in 5 of 9. They were stated for every configuration, so **both strictly fail**. GSM8K with
+256 selection items misses both (7 runs; only 33% of the gain early, price about the same early
+and late), and so does Banking77 with 16 items (71% of the gain early and a 3-fold price rise,
+against a total gain of +0.4 points, which is within noise). TREC with 16 and with 64 items misses
+P2 alone, at 9.8 and 8.3 times.
 
 **Carrying cost relative to the whole query.** Each query sends the instruction (the
 evolving artifact) plus a fixed template. The instruction text a loop adds raises the input
@@ -42,19 +54,21 @@ per query by a median 79% on TREC, 189% on GSM8K and 5% on Banking77, where the 
 list dominates (`scripts/carrying_share.py`; message lengths are dataset-mean estimates,
 because the release does not bundle the texts).
 
-**Stopping early (S1, passes).** A rule the loop can apply from its own logs, stop after
-five consecutive generations with no accepted update, saves 58% of verified checks for a
+**Stopping early (S1, fails on the saving).** A rule the loop can apply from its own logs, stop
+after five consecutive generations with no accepted update, saves 53% of verified checks for a
 mean held-out change of −0.90 points (95% CI −1.28 to −0.52) against the full budget, on the
-sealed half; exploration gave 57% and −0.85. On Banking77 it costs nothing (+0.18 points),
-because later accepted updates there are net harmful. A rule based on the loop's own price
-per selection-set point saves 25% for −0.34 points. (`scripts/stopping_rules.py`)
+sealed half; exploration gave 52% and −0.85. S1 asked for a saving of at least 70%, so it fails.
+Its other two parts hold: the loss stays within 1.5 points, and on Banking77 the rule costs
+nothing (+0.18 points), because later accepted updates there are net harmful. A rule based on the
+loop's own price per selection-set point saves 22% for −0.36 points. (`scripts/stopping_rules.py`)
 
 ## Withdrawn
 
 **S2, at equal budget a larger selection set beats more generations.** This comparison rested
-on the miscounted checks described above. With correct counts the 16-item runs end below 2,000
-checks, so no equal-budget comparison with the larger sets exists in these records, and the
-prediction is withdrawn rather than scored. (`scripts/equal_budget.py`)
+on the miscounted checks described above. With correct counts no 16-item run uses more than 2,832
+checks, far from the 10,000 the prediction named, so it is withdrawn rather than scored. At 2,000
+checks, the largest budget in the table that 16-item runs reach, the two halves disagree about
+which size is best on TREC. (`scripts/equal_budget.py`)
 
 ## Generality: HyperAgents (`scripts/hyperagents_price.py`)
 
@@ -86,16 +100,16 @@ untouched by every method. 664 non-oracle, fixed-selection-set runs.
 | Method | Held-out gain | vs standard (95% CI) | Checks | Tokens/query | Ships worse than seed |
 |---|---|---|---|---|---|
 | Standard greedy loop, full budget | +8.13 | — | 100% | 126 | 16% |
-| Patience stop only | +7.21 | −0.92 [−1.22, −0.64] | 43% | 110 | 14% |
-| Re-test every kept version, then ship the best | +8.75 | +0.62 [+0.44, +0.82] | 133% | 104 | 4% |
+| Patience stop only | +7.21 | −0.92 [−1.22, −0.64] | 48% | 110 | 14% |
+| Re-test every kept version, then ship the best | +8.75 | +0.62 [+0.44, +0.82] | 127% | 104 | 4% |
 | Lean: patience stop + re-test | +7.77 | −0.37 [−0.70, −0.05] | 71% | 88 | 3% |
 | Lean, shortest prompt within 1 point | +7.71 | −0.43 [−0.75, −0.11] | 71% | 80 | 2% |
 
-By task, Lean vs the standard loop: Banking77 +0.69 [+0.38, +1.03] at 58% of the checks;
+By task, Lean vs the standard loop: Banking77 +0.69 [+0.38, +1.03] at 59% of the checks;
 GSM8K +1.05 [+0.22, +1.86] at 74%; TREC −1.48 [−2.01, −0.99] at 78%. Re-testing before
-shipping beats the standard loop on all three tasks, at about a third more checks. The re-test,
-not the loop, is now the larger cost, which matches the GPU replication (Lean at 83% of the
-standard loop's checks).
+shipping beats the standard loop on all three tasks, at about a quarter more checks. Of Lean's
+71%, the shortened loop takes 48 and the re-test 23. In the GPU replication the split is 47 and
+36, or 83% in all.
 
 ## More methods: GEPA, MIPROv2, DGM (no sealed half; exploratory)
 
@@ -135,8 +149,9 @@ self-report gap in price terms and is not new on its own.
 
 ## Failed
 
-**H3, early net leverage forecasts later gains: not supported.** Coefficient +0.002, 95% CI
-[−0.018, +0.022]; within-configuration Spearman mean −0.07, positive in 35% of configurations.
+**H3, early net leverage forecasts later gains: not supported.** Coefficient +0.029 later points
+per 10,000 checks for each item of early leverage, 95% CI [−0.206, +0.264]; within-configuration
+Spearman mean −0.07, positive in 35% of configurations.
 Not tested on the sealed half. The likely reason is the finding above: most runs make no
 held-out gain after the first third, so there is little later gain to forecast.
 

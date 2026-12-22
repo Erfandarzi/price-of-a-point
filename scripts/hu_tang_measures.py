@@ -8,8 +8,9 @@ sealed confirmation half by a hash of its file name; downstream analyses must
 use only the exploration half until the H3 test is written down.
 
 Definitions (see PLAN.md):
-  verified checks  the loop's own evaluations, `evals` per generation (gold-set
-                   scoring is the measuring instrument and is not counted)
+  verified checks  the loop's own evaluations, including those on the separate pool
+                   the editor studies (checks.py); gold-set scoring is the
+                   measuring instrument and is not counted
   held-out score   incumbent accuracy on the 600-item gold set (inc_gbits)
   selection score  incumbent accuracy on the selection set D (inc_dbits)
   net leverage     per accepted update: gold items 0->1 minus 1->0, before vs
@@ -23,6 +24,8 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+
+from checks import checks_after
 
 # Mean fraction of items that differ between repeated evaluations of one fixed
 # instruction (results/nondeterminism.json). The worst 1.5B backend per task is
@@ -61,12 +64,12 @@ def main(results_dir: str, out_dir: str) -> None:
         fr = FLIP_RATE.get(task, 0.0)
         gens = rec["gens"]
         arts = rec["artifacts"]
-        checks = 0
+        checks, spent = 0, checks_after(a, gens)
         traj = []  # (gen, cumulative checks, gold, selection score, instruction chars)
         for i, g in enumerate(gens):
             gold, sel = bits_mean(g["inc_gbits"]), bits_mean(g["inc_dbits"])
             traj.append((g["gen"], checks, gold, sel, len(arts.get(g["inc_h"], ""))))
-            checks = int(g.get("evals") or 0)  # evals is the cumulative check count
+            checks = spent[i]
             if g["accepted"] and i + 1 < len(gens) and gens[i + 1]["inc_gbits"]:
                 before, after = g["inc_gbits"], gens[i + 1]["inc_gbits"]
                 w, b = flips(before, after)
