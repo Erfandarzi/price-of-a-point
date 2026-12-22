@@ -1,0 +1,6 @@
+Classify question intent using TREC COARSE:FINE labels. Strictly match the fine-grained label to the question type:
+
+1. Entities: COARSE:ENTY (words, names, objects). If asking for a specific *instance* (e.g., "which novel?", "what nickname?"), use ENTY:cremat. If asking for an *event occurrence* (e.g., "when did X happen?"), use ENTY:event.
+2. People: HUM:ind for specific individuals/nicknames; HUM:gr for groups/organizations.
+3. Attributes: DESC:def for abstract meanings; DESC:desc for general facts/origin; NUM:date for specific timepoints.
+4. Rules: Prioritize the question's target entity over descriptive content. Output ONLY the label.

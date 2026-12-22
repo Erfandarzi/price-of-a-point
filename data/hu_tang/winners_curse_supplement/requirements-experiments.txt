@@ -1,0 +1,9 @@
+# Rerunning the experiments (GPU server with vLLM; see README.md, "Rerunning the experiments")
+-r requirements.txt
+vllm==0.30.0
+dspy==3.4.0
+gepa==0.1.4
+optuna==5.0.0
+datasets==5.0.1
+aiohttp==3.14.3
+# Replication stack of Appendix D: llama.cpp build b11211 serving 8-bit GGUF weights

@@ -1,0 +1,26 @@
+[live_trec_greedy_n16_K4_s101] gen 0 proxy=0.125 gold=0.100
+[live_trec_greedy_n16_K4_s101] gen 1 cands=4 acc=True proxy=0.312 gold=0.233 evals=80 t=0s
+[live_trec_greedy_n16_K4_s101] gen 2 cands=4 acc=False proxy=0.312 gold=0.233 evals=144 t=0s
+[live_trec_greedy_n16_K4_s101] gen 3 cands=4 acc=False proxy=0.312 gold=0.233 evals=208 t=23s
+[live_trec_greedy_n16_K4_s101] gen 4 cands=4 acc=False proxy=0.312 gold=0.233 evals=272 t=52s
+[live_trec_greedy_n16_K4_s101] gen 5 cands=4 acc=False proxy=0.312 gold=0.233 evals=336 t=73s
+[live_trec_greedy_n16_K4_s101] gen 6 cands=4 acc=False proxy=0.312 gold=0.233 evals=400 t=107s
+[live_trec_greedy_n16_K4_s101] gen 7 cands=4 acc=False proxy=0.312 gold=0.233 evals=464 t=138s
+[live_trec_greedy_n16_K4_s101] gen 8 cands=4 acc=False proxy=0.312 gold=0.233 evals=528 t=165s
+[live_trec_greedy_n16_K4_s101] gen 9 cands=4 acc=False proxy=0.312 gold=0.233 evals=592 t=195s
+[live_trec_greedy_n16_K4_s101] gen 10 cands=4 acc=False proxy=0.312 gold=0.233 evals=656 t=225s
+[live_trec_greedy_n16_K4_s101] gen 11 cands=4 acc=False proxy=0.312 gold=0.233 evals=720 t=255s
+[live_trec_greedy_n16_K4_s101] gen 12 cands=4 acc=False proxy=0.312 gold=0.233 evals=784 t=281s
+[live_trec_greedy_n16_K4_s101] gen 13 cands=4 acc=False proxy=0.312 gold=0.233 evals=848 t=303s
+[live_trec_greedy_n16_K4_s101] gen 14 cands=4 acc=False proxy=0.312 gold=0.233 evals=912 t=332s
+[live_trec_greedy_n16_K4_s101] gen 15 cands=4 acc=False proxy=0.312 gold=0.233 evals=976 t=355s
+[live_trec_greedy_n16_K4_s101] gen 16 cands=4 acc=False proxy=0.312 gold=0.233 evals=1040 t=380s
+[live_trec_greedy_n16_K4_s101] gen 17 cands=4 acc=False proxy=0.312 gold=0.233 evals=1104 t=408s
+[live_trec_greedy_n16_K4_s101] gen 18 cands=4 acc=False proxy=0.312 gold=0.233 evals=1168 t=430s
+[live_trec_greedy_n16_K4_s101] gen 19 cands=4 acc=False proxy=0.312 gold=0.233 evals=1232 t=458s
+[live_trec_greedy_n16_K4_s101] gen 20 cands=4 acc=False proxy=0.312 gold=0.233 evals=1296 t=489s
+[live_trec_greedy_n16_K4_s101] gen 21 cands=4 acc=False proxy=0.312 gold=0.233 evals=1360 t=516s
+[live_trec_greedy_n16_K4_s101] gen 22 cands=4 acc=False proxy=0.312 gold=0.233 evals=1424 t=538s
+[live_trec_greedy_n16_K4_s101] gen 23 cands=4 acc=False proxy=0.312 gold=0.233 evals=1488 t=581s
+[live_trec_greedy_n16_K4_s101] gen 24 cands=4 acc=True proxy=0.375 gold=0.260 evals=1552 t=690s
+[live_trec_greedy_n16_K4_s101] gen 25 cands=2 acc=False proxy=0.375 gold=0.260 evals=1584 t=777s

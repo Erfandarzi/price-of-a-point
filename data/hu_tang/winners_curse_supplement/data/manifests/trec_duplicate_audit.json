@@ -1,0 +1,102 @@
+{
+  "description": "Post-hoc sensitivity inputs: exact-question duplicates in the recorded TREC pool and one final vector recovered from saved model outputs. No new inference or experimental observation was generated.",
+  "dataset": "trec",
+  "pool_sha256": "b7ae4484790a9c9ae5f0b29aa1fd39c83368f11ad153ce5522a42290345573b1",
+  "pool_size": 5952,
+  "duplicate_pairs": [
+    {
+      "gold_id": "trec-train-4661",
+      "other_id": "trec-train-1835",
+      "question": "What were the first three cities to have a population of more than a million ?",
+      "gold_label": "LOC:city",
+      "other_label": "LOC:city"
+    },
+    {
+      "gold_id": "trec-train-557",
+      "other_id": "trec-test-276",
+      "question": "What is viscosity ?",
+      "gold_label": "DESC:def",
+      "other_label": "DESC:def"
+    },
+    {
+      "gold_id": "trec-train-741",
+      "other_id": "trec-train-608",
+      "question": "What does an average daycare provider get paid in New England ?",
+      "gold_label": "NUM:money",
+      "other_label": "NUM:money"
+    },
+    {
+      "gold_id": "trec-test-72",
+      "other_id": "trec-train-2260",
+      "question": "What is the largest city in the world ?",
+      "gold_label": "LOC:city",
+      "other_label": "LOC:city"
+    },
+    {
+      "gold_id": "trec-train-244",
+      "other_id": "trec-train-5335",
+      "question": "Where was George Washington born ?",
+      "gold_label": "LOC:other",
+      "other_label": "LOC:other"
+    },
+    {
+      "gold_id": "trec-train-5183",
+      "other_id": "trec-train-3333",
+      "question": "What is idealab ! ?",
+      "gold_label": "DESC:def",
+      "other_label": "DESC:def"
+    },
+    {
+      "gold_id": "trec-train-3133",
+      "other_id": "trec-test-487",
+      "question": "How far away is the moon ?",
+      "gold_label": "NUM:dist",
+      "other_label": "NUM:dist"
+    },
+    {
+      "gold_id": "trec-train-5219",
+      "other_id": "trec-train-5209",
+      "question": "What Pope inaugurated Vatican International Radio ?",
+      "gold_label": "HUM:ind",
+      "other_label": "HUM:ind"
+    },
+    {
+      "gold_id": "trec-train-1923",
+      "other_id": "trec-train-4270",
+      "question": "Who was the second man to walk on the moon ?",
+      "gold_label": "HUM:ind",
+      "other_label": "HUM:ind"
+    },
+    {
+      "gold_id": "trec-train-2582",
+      "other_id": "trec-test-320",
+      "question": "What is diabetes ?",
+      "gold_label": "DESC:def",
+      "other_label": "DESC:def"
+    },
+    {
+      "gold_id": "trec-train-5187",
+      "other_id": "trec-train-5276",
+      "question": "What corporation does Madonna advertise for ?",
+      "gold_label": "HUM:gr",
+      "other_label": "HUM:gr"
+    },
+    {
+      "gold_id": "trec-train-3981",
+      "other_id": "trec-train-5197",
+      "question": "What is the origin of U.S. Army sergeant 's stripes ?",
+      "gold_label": "DESC:desc",
+      "other_label": "DESC:desc"
+    }
+  ],
+  "recovered_final_vectors": {
+    "V2c_trec_greedy_n256_s12": {
+      "gold_bits": "110000011011111110110011011101011001101101101101001110110011010010010110111111111001110101011110010101111000011110011110001101101111011000011001011100110111110010111110101110010111101100001110100011001111011110100000001011111111101100100010101111001000101100001111101000100101110101111011011110111011101110011111000111001110010100101001101111110111100001101010110100101000000110111011111101111101011111010100100000101110011001001000000100101011101100100001101110101000101101000101011011010101111010101111010111100000111101110100011011000010111101111110110001110111111001111110110111111011101100111011",
+      "recorded_full_accuracy": 0.5883333333333334,
+      "run_sha256": "b9e324a8adb86b063b51ead21ade063a92ff9dd18f18d3a920023961ee87b838",
+      "final_artifact_sha256": "ceaadaa7a6664c2f9bd54c12d1dacb0c42767aa435f287d9e80fd0d16ef9c326",
+      "gold_ids_sha256": "8343b3f739ca5aee50f423db643991d674ee3bd8fd1415390f0fd5d2ab225de7",
+      "provenance": "Recovered without inference from the existing read-only SQLite model-output caches (llm_cache*.sqlite). Each key was SHA256(json.dumps((solver_tag, final_artifact, task.user(item), 48, 0.0, 0), ensure_ascii=False)); outputs were scored with the TREC parser. All 600 outputs were present and the resulting accuracy exactly matches the run record. Caches are not redistributed; this sidecar supplies the recovered score vector for CPU reproduction. The full-score match does not establish item-for-item equality with the historical vector under inference nondeterminism. The sensitivity script also checks every feasible success count on the 12 excluded items, covering every possible historical vector with that recorded full score."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+# unpacked by unpack_data.py
+data/hu_tang/winners_curse_supplement/results/
+data/hu_tang/winners_curse_supplement/logs/
+live/results/llm_cache.sqlite*
