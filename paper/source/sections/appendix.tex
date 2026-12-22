@@ -1,0 +1,91 @@
+\section{Notation and proofs}
+\label{app:proofs}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{\quad}ll@{}}
+\toprule
+$D$, $n$ & selection set and its size & $v_0$ & original version \\
+$A$, $m$ & fresh items and their number & $v_1,\dots,v_M$ & kept edits in order of acceptance \\
+$K$, $T$ & rewrites per generation, horizon & $v_{J^\circ}$, $v_{\hat J}$ & shipped without and with the original \\
+$\tau$, $r$ & stopping generation, patience & $a_j$, $b_j$ & rates at which $v_j$ repairs and breaks $v_0$ \\
+$s_D(v)$, $S_A(v)$ & correct answers of $v$ on $D$ and on $A$ & $\bar q$ & largest $a_j+b_j$ over the kept edits \\
+$p(v)$ & accuracy of $v$ on new items & $\cH_t$ & everything seen up to generation $t$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write $\rho(a,b)=1-(\sqrt a-\sqrt b)^2$ and $q_j=a_j+b_j$. The rates $a_j$, $b_j$ and $q_j$ are $\cH_\tau$-measurable.
+
+\begin{lemma}[Few versions are ever kept]
+\label{lem:few}
+For every editor, $K$, $T$ and $\tau$, $M\le n-s_D(v_0)$.
+\end{lemma}
+\begin{proof}
+Each acceptance raises the integer $s_D$ of the held version by at least one. It starts at $s_D(v_0)$ and never exceeds $n$.
+\end{proof}
+
+\begin{lemma}[Paired comparison]
+\label{lem:pair}
+Let $0\le a\le b$ with $0<a+b\le1$, and let $X_1,\dots,X_m$ be i.i.d.\ with $\Pb(X=1)=a$, $\Pb(X=-1)=b$ and $\Pb(X=0)=1-a-b$. Then $\Pb(\sum_iX_i\ge0)\le\rho(a,b)^m\le\exp\bigl(-m(b-a)^2/(2(a+b))\bigr)$.
+\end{lemma}
+\begin{proof}
+For $\lambda\ge0$, Markov's inequality gives $\Pb(\sum_iX_i\ge0)\le(1-a-b+ae^{\lambda}+be^{-\lambda})^m$. If $a>0$, take $e^\lambda=\sqrt{b/a}\ge1$ to obtain $(1-a-b+2\sqrt{ab})^m=\rho(a,b)^m$. If $a=0$, let $\lambda\to\infty$ to obtain $(1-b)^m=\rho(0,b)^m$. For the second inequality, $(\sqrt b-\sqrt a)^2=(b-a)^2/(\sqrt a+\sqrt b)^2\ge(b-a)^2/(2(a+b))$ because $(\sqrt a+\sqrt b)^2\le2(a+b)$, and $1-x\le e^{-x}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:safety}]
+If $M=0$ or $\bar q=0$, the shipped version is as accurate as $v_0$, no index has $b_j-a_j\ge\delta$, and both left-hand sides vanish. Let $M\ge1$ and $\bar q>0$, and condition on $\cH_\tau$, which fixes $v_1,\dots,v_M$ and leaves $Z'_1,\dots,Z'_m$ i.i.d.\ from $P$ by \cref{ass:fresh}. For fixed $j$ the differences $X_i=c_{v_j}(Z'_i)-c_{v_0}(Z'_i)$ are i.i.d.\ with $\Pb(X=1)=a_j$ and $\Pb(X=-1)=b_j$. Ties go to the smallest index, so $\hat J=j\ge1$ forces $\sum_iX_i>0$. If $b_j-a_j\ge\delta>0$, \cref{lem:pair} gives $\Pb(\hat J=j\mid\cH_\tau)\le\rho(a_j,b_j)^m\le\exp(-m(b_j-a_j)^2/(2q_j))\le\exp(-m\delta^2/(2\bar q))$. Summing over the harmful indices, of which there are at most $M\le n-s_D(v_0)$ by \cref{lem:few}, proves \eqref{eq:tail}.
+
+For \eqref{eq:mean}, let $d_j=b_j-a_j$ and $x=\sqrt{2\bar q\log(eM)/m}$. The left-hand side equals $\sum_j(d_j)_+\Pb(\hat J=j\mid\cH_\tau)$. Terms with $0<d_j\le x$ contribute at most $x$ in total, because the events $\{\hat J=j\}$ are disjoint. For $d_j>x$ the term is at most $d_j\exp(-md_j^2/(2\bar q))$. The map $y\mapsto y\exp(-my^2/(2\bar q))$ decreases for $y\ge\sqrt{\bar q/m}$ and $x\ge\sqrt{2\bar q/m}$, so each such term is at most $x\exp(-mx^2/(2\bar q))=x/(eM)$. There are at most $M$ of them, and together they contribute at most $x/e$.
+\end{proof}
+
+The first inequality in \eqref{eq:tail} and the bound in \eqref{eq:mean} use no property of the keep step. The second inequality in \eqref{eq:tail} uses it only through \cref{lem:few}, so it holds for every rule that replaces the held version only when $s_D$ strictly increases, as it did at every edit accepted in the per-step runs of \cref{sec:gates}.
+
+\begin{proof}[Proof of \cref{thm:separation}]
+Let $\alpha=(p_0-\delta)/2$, $a=(1-p_0)\alpha$, $b=a+\delta$ and $\beta=b/p_0$. Since $a<p_0-\delta$, we have $0<\beta<1$, and $0<a<b$ with $a+b\le1$. Put $\rho=\rho(a,b)\in(0,1)$. An item is $Z=(C,U_1,U_2,\dots)$ with $C\sim\mathrm{Bernoulli}(p_0)$ and $U_1,U_2,\dots$ i.i.d.\ uniform on $[0,1]$, all independent. The versions are $v_0,e_1,e_2,\dots$ with $c_{v_0}(Z)=C$ and $c_{e_k}(Z)=C\,\ind\{U_k>\beta\}+(1-C)\,\ind\{U_k\le\alpha\}$. Each $e_k$ repairs with probability $(1-p_0)\alpha=a$ and breaks with probability $p_0\beta=b$, so $p(e_k)=p_0-\delta$. In generation $t$ the editor proposes $e_{K(t-1)+1},\dots,e_{Kt}$ whatever the history.
+
+\emph{Proof of \eqref{eq:fail}.} Let $C_i$ be the first coordinate of $Z_i$ and $s=\sum_iC_i=s_D(v_0)$. No edit is kept if and only if none of $e_1,\dots,e_{KT}$ scores above $s$. Given $(C_i)$ the scores $s_D(e_k)$ are i.i.d. If $s<n$, some item has $C_i=0$, and with probability at least $\alpha(1-\beta)^{s}\ge\alpha(1-\beta)^{n-1}=:\pi$ the edit $e_k$ repairs it and breaks none of the $s$ items with $C_i=1$, so that $s_D(e_k)>s$. Hence $\Pb(M=0\mid(C_i))\le(1-\pi)^{KT}$ when $s<n$, while $\Pb(s=n)=p_0^{\,n}$, and $\Pb(M\ge1)\ge(1-p_0^{\,n})(1-(1-\pi)^{KT})\ge1-p_0^{\,n}-(1-\pi)^{KT}$. On $\{M\ge1\}$ both $v_M$ and $v_{J^\circ}$ are proposals with accuracy $p_0-\delta$. On $\{M=0\}$ both rules ship $v_0$.
+
+\emph{Proof of \eqref{eq:lean}.} Every kept edit has rates $(a,b)$, so \eqref{eq:tail} gives $\Pb(p(v_{\hat J})=p_0-\delta\mid\cH_\tau)\le M\rho^m$, and $\Ex[M]\le\Ex[n-s_D(v_0)]=n(1-p_0)$ by \cref{lem:few}. The upper limit of $\frac1m\log\Pb(\cdot)$ is therefore at most $\log\rho$. For the lower limit, on $\{M\ge1\}$ Lean ships a proposal whenever $S_A(v_1)>S_A(v_0)$, which has conditional probability $\Pb(\sum_{i\le m}X_i>0)$ with $X_i$ as in \cref{lem:pair}. By Cram\'er's theorem \citep[Section 2.2]{dembo2010large}, $\liminf_m\frac1m\log\Pb(\sum_iX_i>0)\ge-\inf_{x>0}\Lambda^*(x)$, where $\Lambda^*$ is the Legendre transform of $\Lambda(\lambda)=\log\Ex e^{\lambda X}$. As $a,b>0$, zero is interior to the interval on which $\Lambda^*$ is finite and hence continuous, and $\Lambda^*$ is nondecreasing to the right of the mean $a-b<0$, so $\inf_{x>0}\Lambda^*(x)=\Lambda^*(0)=-\inf_\lambda\Lambda(\lambda)=-\log\rho$. Since $\Pb(M\ge1)>0$ does not depend on $m$, the claim follows \citep[see also][]{chernoff1952measure}.
+\end{proof}
+
+The constant $\pi$ is exponentially small in $n$, so \eqref{eq:fail} describes the limit of long searches. The probabilities quoted after the theorem are far larger than this bound at the same lengths. They come from dynamic programming over the held score and the number of kept edits, which is exact because the scores of the edits are independent given $(C_i)$.
+
+\begin{proof}[Proof of \cref{thm:premium}]
+If $M=0$ both rules ship $v_0$, and if $\bar q=0$ all versions are equally accurate. Let $M\ge1$ and $\bar q>0$. If $S_A(v_0)<\max_{j\ge1}S_A(v_j)$, then $\hat J=J^\circ$. Otherwise $\hat J=0$ and $S_A(v_0)\ge S_A(v_j)$ for every $j\ge1$. Let $j^*$ maximise $a_j-b_j$ over $1\le j\le M$ and let $\Delta$ be the maximum. If $\Delta\le0$ the loss is zero. If $\Delta>0$, then on $\{\hat J=0\}$ the loss is at most $p(v_{j^*})-p(v_0)=\Delta$ and $S_A(v_0)\ge S_A(v_{j^*})$, an event whose conditional probability is at most $\exp(-m\Delta^2/(2\bar q))$ by \cref{lem:pair} with the roles of $a$ and $b$ exchanged. This is the second claim, and the expected loss is at most $\Delta\exp(-m\Delta^2/(2\bar q))$. The map $y\mapsto y\exp(-my^2/(2\bar q))$ is largest at $y=\sqrt{\bar q/m}$, where it equals $\sqrt{\bar q/(em)}$.
+\end{proof}
+
+\section{The four studies}
+\label{app:studies}
+
+\textbf{Replication.} Qwen2.5-1.5B-Instruct (half precision, served with vLLM \citep{kwon2023vllm} on one H100) is both editor and solver. The grid crosses Banking77 and TREC with $n\in\{16,64\}$ and seeds 201 to 208, at $K=4$ and $T=25$, and all 32 runs completed. Of the 600 reference items, those with an even index form the exit test and those with an odd index measure what ships. Five predictions were fixed in advance and are judged by their point estimates. (1) Lean uses at most 35\% of the standard checks. It used 83.1\% (CI 68.8 to 99.1), 106\% at $n=16$ and 77\% at $n=64$, and the prediction failed. (2) Fewer runs end below their start: 0 against 15. (3) The exit test after a full-length search is at least as accurate as the standard loop: $+2.39$ points. (4) Lean is at most one point less accurate: $+1.88$. (5) The median query is no longer: $-74.9$ tokens. Predictions 2 to 5 held. The two-finalists, equal-checks and no-original rows of \cref{tab:main} were added after these five.
+
+\textbf{Public logs.} We use every run released by \citet{hu2026winners} that has at least six generations and decides on its selection set. Of these 664 runs, 14 accepted an edit in their last generation whose reference outcomes were not stored, which leaves 650: 298 with greedy acceptance and 352 with one of the per-step rules. Horizons are 20 or 25 generations, widths mostly $K=4$. In 44 greedy runs a 14B model edits for a 1.5B solver, 32 greedy runs start from a longer and stronger instruction, and 22 gated runs may enlarge their selection set as they go. In 381 runs the editor sees mistakes from a separate pool of 256 labelled items instead of $D$, and every version it works from is scored once on this pool. The released counter leaves these calls out, and we add them for every rule. For \cref{tab:versus}, each gated run is paired with the greedy run that has the same task, solver, editor, $n$, $K$, $T$ and seed. The 293 pairs share selection items, feedback items, reference items and original instruction, and involve 104 distinct greedy runs, which are the resampling unit of the pooled rows. The rules are those of the release. McNemar accepts the best rewrite if a one-sided exact test rejects at level 0.05. The e-process accepts it if a paired betting martingale reaches 20. Select-then-confirm picks on one half of $D$ and requires a gain on the other. The Bayesian rules accept if the posterior mean gain is positive, with a prior estimated from recent generations (and a positive measured gain required) or from separate pilot runs.
+
+\textbf{Pilot.} Qwen2.5-1.5B-Instruct and SmolLM2-1.7B-Instruct each run ARC and GSM8K on seeds 301 to 306, with 64 selection items, 256 fresh items and 300 test items that no other block shares. The search stops after five quiet rounds. The Lean arm then scores the line-up on the fresh items, and the search arm spends the same number of checks on further rewrites and ships its last version. Models are averaged within a data block, blocks are resampled within a task, and tasks are weighted equally. Three predictions were registered. (1) Lean is ahead of an arm that searches longer and then compares only the original with the last version: $+0.33$ points, a lead that this size does not resolve (CI $-0.08$ to 0.78). (2) Fewer runs end below their start when the original may win: 2 against 8. (3) Comparing only two finalists is at most one point worse than comparing all, and cheaper: $-0.29$ (CI $-0.74$ to 0.11). The comparison with pure search in \cref{tab:versus} is secondary.
+
+\textbf{Allocation study.} Qwen2.5-1.5B, SmolLM2-1.7B and Qwen2.5-7B, all instruction-tuned, run on 24 disjoint data blocks from each of AG News, CommonsenseQA and Emotion, with 32 selection items, 32 initial and 192 additional fresh items and 144 test items per block. Rewrites arrive in batches of 3, 4 and 8. At 1{,}024 checks, the search arm scores the original and 15 rewrites on the selection and initial fresh items and picks by the latter. The exit arm scores the original and the first three rewrites on all 256 items and picks by the 224 fresh ones. The ablation in \cref{fig:results}f uses the arm that splits the budget, eight versions with 64 additional items each, with and without the original. The study's primary hypothesis concerned an adaptive rule that chooses between searching and re-testing, and it failed. That rule ended 0.51 points below the exit arm (simultaneous 95\% CI 0.19 to 0.88), which had the highest mean of all arms. The comparison of the exit arm with the search arm is secondary.
+
+\textbf{Prompts and decoding.} The original instructions are ``Classify the customer message.'' (Banking77), ``Classify the question.'' (TREC) and ``Answer the question.'' (GSM8K and ARC). The solver decodes greedily and receives the instruction as its system prompt, followed by the label set and the item. The editor samples at temperature 0.9 and top-$p$ 0.95 with the system prompt ``You are an expert prompt engineer who improves instructions for a smaller language model.'' It is shown a task description, the current instruction and up to four items the current instruction got wrong, each with the model's output and the correct answer, and is asked to ``Write an improved INSTRUCTION that will make the model more accurate on this task in general (not only on these examples)'' in under 120 words. The allocation study has its own prompts. Its three tasks start from ``Select the best answer. Reply with only the option letter.'', and its editor, with the same sampling, sees up to four mistakes and is told to ``Improve the system instruction for a multiple-choice solver'' by a general rule of at most 80 words.
+
+\section{Further checks}
+\label{app:checks}
+
+\textbf{Patience.} The one setting that Lean adds to the loop is not delicate. With patience 1, 2, 3, 5, 8 and 10, Lean gains 5.60, 7.01, 8.33, 9.09, 9.29 and 9.46 points in the replication at 33, 44, 57, 83, 106 and 117\% of the standard checks, and no run ends below its start at any setting. In the public logs it gains 7.64, 8.87, 9.26, 9.93, 10.35 and 10.57 points at 23, 33, 44, 65, 88 and 98\% of the checks, with 14 to 20 of 298 runs below their start.
+
+\textbf{Size of the selection set.} The equal-checks rows of \cref{tab:main,tab:versus} match total checks over all runs. Since the exit test has a fixed size, runs with a small $n$ then spend more than their own standard loop and runs with a large $n$ less. In the logs, Lean leads by 1.64 points at $n=16$ (91 runs, 136\% of the standard checks, CI 0.83 to 2.48) and by 0.77 at $n=64$ (91 runs, 108\%, CI 0.22 to 1.34). At $n=256$ the two are level (89 runs, 91\%, $-0.13$, CI $-0.66$ to 0.35), and regressions still fall from 9 to 5. The other 27 runs are too few to separate the two: $-1.07$ at $n=32$ (14 runs, CI $-3.45$ to 0.67) and 0.33 at $n=128$ (13 runs, CI $-1.23$ to 1.56). In the replication the lead is 3.52 at $n=16$ (127\%, CI 1.25 to 6.21) and 0.73 at $n=64$ (89\%, CI $-0.75$ to 2.15). The gain from guarding the exit is largest where the exam is smallest.
+
+\textbf{A budget for every single run.} A stricter version lets each run search only while the next generation and the exit test still fit into what the standard loop spent on that same run. With 100 fresh items, Lean is then ahead by 2.10 points in the replication (CI 0.77 to 3.67, 1.8 against 15 regressions) and by 0.29 in the logs (CI $-0.05$ to 0.63, 22.1 against 61). The two-finalists variant is ahead by 2.14 (CI 0.87 to 3.70, 1.2 against 15) and 0.34 (CI 0.10 to 0.60, 15.1 against 61).
+
+\textbf{Equal labels and equal checks.} The \hyperref[sec:limits]{Limitations} paragraph gives the rival every label for its selection set and lets it search to the end. Here it is also halted where its total checks reach those of Lean. That point falls between two generations, so we report the one before and the one after. With 256 labels (71 pairs, 3{,}759 checks per run for Lean), Lean is 0.97 points ahead of the standard loop at 3{,}689 checks (CI $-0.11$ to 2.08) and 0.62 ahead at 4{,}734 (CI $-0.43$ to 1.68), with 3.3 regressions against 10 and 13. With 64 labels (73 pairs, 1{,}091 checks), it is 0.19 ahead at 910 (CI $-0.99$ to 1.45) and 0.43 behind at 1{,}231 (CI $-1.61$ to 0.77), with 4.3 regressions against 12 and 11. Against the per-step tests with 64 labels (149 pairs, 1{,}045 checks), it is 0.60 ahead at 798 (CI $-0.79$ to 1.97) and 0.04 ahead at 1{,}094 (CI $-1.29$ to 1.34), with 7.9 regressions against 16 and 17.
+
+\textbf{Resampling seeds.} Runs that share a task and a seed use nested selection sets. Resampling the 16 pairs of task and seed in the replication, instead of its 32 runs as the protocol does, gives intervals of 0.15 to 3.65 for Lean ($p=0.062$), 0.53 to 3.77 for Lean at equal checks ($p=0.025$) and 0.61 to 3.83 for the ablation ($p=0.023$). In the logs, with 49 such pairs, the lead at equal checks has an interval of 0.22 to 1.18 ($p=0.003$), and the ablation over all 650 runs one of 0.16 to 0.46 ($p<10^{-4}$).
+
+\textbf{All logged runs.} Over all 650 public runs, gated ones included, Lean with patience 5 ends 0.36 points below the unmodified run (CI 0.04 to 0.70) at 62\% of its checks, and 0.43 above it at equal checks (CI 0.21 to 0.66). Runs below their start fall from 103 to 22 and 24. Added to the 352 gated runs alone, with the halting generation matched again to their own checks, the exit test lowers the number below their start from 42 to 6 and leaves the mean gain unchanged ($+0.20$, CI $-0.08$ to 0.48).
+
+\textbf{Stronger originals and larger editors.} The lead at equal checks does not come from weak starting points. In the 32 logged runs that start from a longer instruction, with 64.8\% accuracy, the standard loop gains 0.63 points and ends below its start 10 times. Lean gains 1.23 with 5 regressions at 53\% of the checks, and 1.46 with 4 regressions at equal checks, a lead of 0.83 (CI $-0.11$ to 2.13). Without these runs the lead is 0.64 (266 runs, CI 0.25 to 1.02). With a 14B editor it is 1.33 (44 runs, CI 0.55 to 2.27). It is 0.77 in runs with a separate feedback pool (192 runs, CI 0.38 to 1.19) and 0.45 in runs without one (106 runs, CI $-0.28$ to 1.18).
+
+\textbf{Random examples.} Two replication runs per task, drawn once with a fixed random seed. Each entry gives the last version that the loop kept, with long label lists cut.
+
+\input{generated/samples.tex}

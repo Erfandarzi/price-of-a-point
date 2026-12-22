@@ -1,0 +1,25 @@
+\section{Introduction}
+
+A self-improving language model edits its own instructions, scores each edit on a small exam, keeps it if the score went up, and repeats. Such loops now write the prompts and scaffolds behind coding agents, discovery systems and AI research agents \citep{zelikman2024stop,romera2024mathematical,novikov2025alphaevolve,zhang2025dgm,zhang2026hyperagents,rsi2026research}, and they carry an old ambition, a machine that improves the machine \citep{good1965speculations,schmidhuber2003godel}. Their weakness is that the loop is the only judge of its own progress. The same few dozen items settle hundreds of comparisons, the editor studies failures on those very items, and each accepted edit is the baseline for the next. The reported score drifts away from the accuracy users will meet, and nothing inside the loop can tell.
+
+\Cref{fig:overview}a shows the size of the drift. In sixteen runs on Banking77, the loop's own score rises by 15.9 points while held-out accuracy falls by 4.7, and fifteen of the runs end worse than the one-line instruction they started from. The bottom of the figure shows what one of them kept, an instruction to settle unclear cases by choosing the label ``that is mentioned the most frequently in the response''. The loop scored this version 11 points above the original. On held-out items it is 3 points below.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_overview.pdf}
+\caption{\textbf{A loop that grades itself, and the exit that corrects it.} \emph{(a)} Change in the loop's own score and held-out accuracy over 25 generations. \emph{(b)} One of these runs under Lean. Circles are kept versions, rings are rejected edits. The search halts after five quiet generations, all kept versions and the original are scored on 300 fresh items, and the original ships. \emph{Bottom:} its first and last versions.}
+\label{fig:overview}
+\end{figure}
+
+The common remedy is to make every step more careful. Recent work replaces ``keep if higher'' with a significance test, a betting process, an error budget, an anchored margin or a Bayesian shrinkage rule \citep{hu2026winners,pace2026,sgm2025,trust2026,reuse2026,tame2026}. Each rule protects the next update. Over a whole run, a loop makes many small, uncertain updates, and a rule that demands proof for each turns away progress together with noise. In a recent comparison over whole runs, no tested rule beat plain greedy acceptance \citep{hu2026winners}.
+
+We start from a different observation. The intermediate versions of a run are rarely used by anyone. A bad edit in the middle is harmless as long as it can be undone at the end, and the decision that reaches users is which version leaves the loop. Clean data is worth most there. \textbf{Lean RSI} therefore leaves the loop as it is, halts it once five generations in a row bring no kept edit, and gives every version the loop kept, the original included, one test on items the loop has never seen. The best version ships, and ties go to the earliest (\cref{fig:overview}b). The method adds a few lines to any keep-if-better loop, and it is cheap. In our replication a fresh item is scored 4 times on average and an item inside the loop 84 times.
+
+The member of this line-up that matters most is the original. When every edit is harmful, a re-test among the edits can only pick the least bad one. With the original in the running, each harmful version has to beat it on fresh data. We prove, for every editor, that the chance of losing a given margin this way obeys a bound that falls exponentially in the number of fresh items and contains neither the number of generations nor the number of proposals (\cref{thm:safety}). If the original is left out, there are loops that ship a regression with probability close to one however large the fresh set is (\cref{thm:separation}). We contribute:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item \textbf{An exit rule} for keep-if-better loops that leaves every step untouched (\cref{alg:lean}).
+\item \textbf{A guarantee for any length of search}, and a proof that the original must stay (\cref{thm:safety,thm:separation,thm:premium}).
+\item \textbf{Better accuracy, safety, cost and length} in a replication with a protocol fixed in advance (\cref{tab:main}), and a lead over five per-step tests and over longer search at equal checks (\cref{tab:versus}).
+\item \textbf{The part that does the work}, isolated over 922 runs, seven tasks and four models: 44 regressions with the original in the final test and 189 without it (\cref{fig:results}).
+\end{itemize}

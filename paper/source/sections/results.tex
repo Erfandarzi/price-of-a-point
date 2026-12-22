@@ -1,0 +1,73 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Four studies of the same loop}
+\label{sec:setup}
+
+Four studies share the loop of \cref{sec:loop}. The \emph{replication} is new: 32 runs in which Qwen2.5-1.5B-Instruct \citep{qwen2024qwen25} edits and follows its own instructions on Banking77 \citep{casanueva2020banking} and TREC \citep{li2002learning}, with $n\in\{16,64\}$, $K=4$, $T=25$ and eight seeds. Its protocol and five predictions were fixed before the first model call. The \emph{public logs} are the runs released by \citet{hu2026winners} on Banking77, TREC and GSM8K \citep{cobbe2021gsm8k}, with solvers of 1.5 to 7 billion parameters and $n$ from 16 to 256: 298 runs of the standard loop and 352 with a statistical test at every step. In 381 of them the editor studies mistakes on a separate pool of labelled items, and we count those checks too. Both studies score every kept version on 600 reference items, so all exit rules apply to the same trajectory. We use 300 for the exit test and 300 only to measure what ships.
+
+The \emph{pilot} (24 runs) and the \emph{allocation study} (216 runs) cover ARC \citep{clark2018arc}, GSM8K, AG News \citep{zhang2015character}, CommonsenseQA \citep{talmor2019commonsenseqa} and Emotion \citep{saravia2018carer} with SmolLM2-1.7B \citep{allal2025smollm2} and two sizes of Qwen2.5, with the same number of checks for every arm (\cref{app:studies}). Together the studies hold 922 runs, seven tasks and four solver models. Intervals are 95\% paired bootstrap intervals (10{,}000 resamples), $p$-values come from paired sign-flip tests, and regression counts are compared with exact McNemar tests \citep{mcnemar1947note,dror2018hitchhiker,miller2024errorbars}.
+
+\subsection{An exit test makes the loop safer and cheaper at equal or better accuracy}
+\label{sec:replication}
+
+\begin{table}[t]
+\caption{\textbf{What a run ships, and what it costs.} Exit rules applied to the same trajectories. Gain is accuracy over the original, and ``below start'' counts runs that ship something less accurate. Checks are relative to the standard loop, and added length is the mean text each later query carries beyond the original. \emph{Equal checks} halts the search where Lean's total reaches that of the standard loop.}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\input{generated/table_main.tex}
+\end{table}
+
+\Cref{tab:main} reports the replication in its upper half. The standard loop gains 7.22 points on average, and the average hides two opposite stories. On TREC the original instruction is a poor start (10.3\% correct) and the loop adds 19.13 points. On Banking77 the original is already sensible (42.3\%) and the loop takes away 4.69. Lean keeps the first story and removes the second. It ships the original in all 16 Banking77 runs and an edit in 15 of 16 TREC runs, and ends at $+9.09$ points, 1.88 above the standard loop (95\% CI 0.32 to 3.58, $p=0.029$). No run ends below its start, against 15 of 32 for the standard loop (exact $p<10^{-4}$). Lean uses 83\% of the checks, and the median query carries 417.8 tokens instead of 492.7, a difference of $-74.9$ (CI $-164.0$ to $-41.8$). With whole seeds as the unit, the interval for the gain is 0.15 to 3.65 ($p=0.062$), and at equal checks 0.53 to 3.77 ($p=0.025$).
+
+Four of the five predictions held (\cref{app:studies}). The one that failed asked for a cut to 35\% of the checks. The saving was smaller, because at $n=16$ the exit test costs about as much as the search it replaces. Stopping early also has a price where nearly every edit helps. On TREC, Lean ends 0.94 points below the standard loop in the replication (CI $-2.21$ to 0.29) and 1.08 below in the logs (CI $-1.82$ to $-0.39$). Running the search to its full length before the exit test recovers this in both, and widens the overall margin in the replication to 2.39 points (CI 1.07 to 3.94, $p=0.0005$).
+
+The public logs offer nine times as many runs and larger models. Lean matches the standard loop, $+9.93$ against $+9.94$, with 35\% fewer checks, and runs below their start fall from 61 to 18 of 298 (exact $p<10^{-7}$).
+
+\subsection{Checks spent on the exit are worth more than checks spent on search}
+\label{sec:equal}
+
+\begin{table}[t]
+\caption{\textbf{Lean against its two alternatives.} \emph{Top:} equal checks spent on longer search instead of an exit test. In the allocation study both arms pick on fresh items, 32 in the search arm and 224 in the Lean arm, which re-tests the original and three rewrites. \emph{Bottom:} a statistical test inside every step, on 293 pairs of public runs that share task, models, items, sizes and seed. The last two rows average over 200 random subsets of the fresh items. Bold marks the better side of each pair.}
+\label{tab:versus}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\input{generated/table_versus.tex}
+\end{table}
+
+The checks that go to the exit could also buy more search. The upper half of \cref{tab:versus} compares the two uses at equal cost. In the replication and the logs we halt the search at the generation where Lean's total reaches that of the standard loop, 14 of 25 generations and 17 of 20 to 25. In the pilot and the allocation study all arms share one budget by design, and this contrast is secondary. Lean is ahead in all four studies, by 2.13, 0.66, 1.49 and 0.55 points, every interval excludes zero, and the runs below their start fall from 124 to 38 of 570. A stricter match, which holds every run to its own budget with 100 fresh items, leaves Lean 2.10 points ahead in the replication and 0.29 in the logs (CI $-0.05$ to 0.63), with regressions down from 15 to 2 and from 61 to 22 (\cref{app:checks}).
+
+The allocation study shows most plainly what additional search buys when edits do not help. At 256, 512 and 1{,}024 checks, the search arm ends below its start in 18, 26 and 40 of 216 runs, and its mean falls to 0.50 points under the original. The same 1{,}024 checks spent on re-testing the first three rewrites leave 18 regressions and the highest mean of all arms.
+
+\Cref{fig:results}a and \ref{fig:results}d trace the full trade-off. Since the exit test is a fixed fee, search alone is better below about 30\% of the standard budget. From there on Lean is ahead, and it reaches the final accuracy of the standard loop with 62\% fewer checks in the replication and 39\% fewer in the logs.
+
+\subsection{On the same exam, guarding the exit beats guarding every step}
+\label{sec:gates}
+
+The lower half of \cref{tab:versus} compares Lean with the prevailing remedy, a test at every step. Each of the five rules replaces ``keep if higher'' inside the loop: a one-sided McNemar test, a betting e-process in the style of PACE \citep{pace2026}, a split of the exam into a half that picks and a half that confirms, and two Bayesian rules that shrink a measured gain before trusting it \citep{hu2026winners}. We pair each run with the standard loop of the same task, models, items, sizes and seed, plus the Lean exit.
+
+Lean has the higher mean gain against all five rules, with an interval that excludes zero for four of them, and leads by 2.01 points overall (CI 1.25 to 2.80, resampled by standard-loop run, $p<10^{-4}$), with 18\% fewer checks and 5 regressions where the rules leave 36. The rules sit on a trade-off that Lean avoids. The two strict tests almost never regress, and they pay with progress, ending 2.80 and 2.18 points behind. The three softer rules trail by 0.68 to 1.84 points and end below the start in 9 to 15 runs each. A test at the exit lets the loop take risks and still undo them. With 100 fresh items instead of 300 the margin is 1.54 points (CI 0.80 to 2.31), and with 50 it is 1.13 (CI 0.41 to 1.87). When the number of labels is matched as well, the ranking depends on the price of a check (\hyperref[sec:limits]{Limitations}).
+
+\subsection{The original's seat is what makes the exit safe}
+\label{sec:seat}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exit.pdf}
+\caption{\textbf{Two exits with the same seed.} Rows are the versions a run kept, columns the fresh items on which some version differs from the original. \emph{(a)} On Banking77 every kept edit breaks more answers than it repairs, so only a line-up with the original avoids a regression. \emph{(b)} On TREC the edits repair about eight times as many answers as they break. Versions 4 and 6 tie, so 4 ships.}
+\label{fig:exit}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_results.pdf}
+\caption{\textbf{Gain, risk and the original's seat.} \emph{(a, d)} Held-out gain by checks spent when the search is halted at each generation. Bands are $\pm1$ standard error of the paired difference from the full standard loop. \emph{(b, e)} Share of runs that ship a version below the original. \emph{(c)} The same share by number of fresh items, solid for the replication and dashed for the logs. Bands in (b, c, e) are 68\% Wilson intervals. \emph{(f)} The ablation in all four studies, on the same fresh items.}
+\label{fig:results}
+\end{figure}
+
+One ablation isolates the part of Lean that does the work. ``Lean without original'' searches, stops and re-tests in the same way, but its line-up holds only the edits. \Cref{fig:exit} shows the difference in two runs, and \cref{fig:results}f in all four studies. Over 922 runs, removing the original raises the number that end below their start from 44 to 189. It also lowers the mean gain in every study, by 2.07 points in the replication (CI 0.85 to 3.59, $p=0.0004$), 0.29 over all 650 logged runs (CI 0.18 to 0.41), 1.05 in the allocation study (CI 0.68 to 1.50) and 0.83 in the pilot (CI 0.17 to 1.86).
+
+The three patterns suggested by the theory appear in \cref{fig:results}. First, the risk of the standard loop climbs with the length of the search and that of Lean stays low. In the replication the share of runs below their start goes from 25\% after one generation to 47\% after 25, while Lean stays at zero (\cref{fig:results}b). In the logs Lean stays between 5\% and 7\%, against 15\% to 23\% for the last version (\cref{fig:results}e). Second, fresh items do not rescue a re-test that leaves out the original. Going from 10 to 300 of them, its risk stays near 40\% in the replication and moves from 20\% to 18\% in the logs, while that of Lean goes from 8\% to zero and from 7\% to 6\% (\cref{fig:results}c). Third, the original's seat costs little where edits help. On TREC both line-ups gain 18.19 points in the replication.

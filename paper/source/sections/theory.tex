@@ -1,0 +1,65 @@
+\section{Why the exit, and why the original}
+\label{sec:theory}
+
+Items are drawn from a law $P$ on a space $\mathcal Z$. Let $c_v(z)\in\{0,1\}$ record whether the solver that follows version $v$ answers item $z$ correctly, and let $p(v)=\Ex_{Z\sim P}[c_v(Z)]$. The loop owns $D=(Z_1,\dots,Z_n)$ and scores a version by $s_D(v)=\sum_{i\le n}c_v(Z_i)$, computed once and reused. The exit test owns $A=(Z'_1,\dots,Z'_m)$ and scores it by $S_A(v)=\sum_{i\le m}c_v(Z'_i)$.
+
+\begin{definition}[Self-improving loop]
+\label{def:loop}
+Put $w_0=v_0$. In generation $t\le T\le\infty$ an editor draws a finite set $E_t$ of at most $K$ candidates from an arbitrary probability kernel given $\cH_{t-1}$, the $\sigma$-algebra of everything seen so far: $D$, any other items the editor studies, and all earlier candidates with their outcomes on these items. With $e_t\in\amax_{e\in E_t}s_D(e)$, the loop holds $w_t=e_t$ if $s_D(e_t)>s_D(w_{t-1})$ and $w_t=w_{t-1}$ otherwise. For a finite stopping time $\tau\le T$, let $v_0,v_1,\dots,v_M$ be the versions held up to $\tau$ in order of acceptance.
+\end{definition}
+
+\begin{definition}[Exit rules]
+\label{def:exit}
+The standard loop ships $v_M$. A re-test without the original ships $v_{J^\circ}$ and Lean ships $v_{\hat J}$, where $J^\circ=\hat J=0$ if $M=0$ and otherwise
+\begin{equation*}
+J^\circ=\min\,\amax_{1\le j\le M}S_A(v_j),\qquad\qquad \hat J=\min\,\amax_{0\le j\le M}S_A(v_j).
+\end{equation*}
+\end{definition}
+
+\begin{assumption}[Fresh items]
+\label{ass:fresh}
+$Z'_1,\dots,Z'_m$ are i.i.d.\ from $P$ and independent of $\cH_\tau$.
+\end{assumption}
+
+For each kept edit let $a_j=P(c_{v_j}=1,\,c_{v_0}=0)$ be the rate at which it repairs answers of the original and $b_j=P(c_{v_j}=0,\,c_{v_0}=1)$ the rate at which it breaks them (\cref{fig:exit}). Then $p(v_j)-p(v_0)=a_j-b_j$. Put $\bar q=\max_{1\le j\le M}(a_j+b_j)$, $M_+=\max(M,1)$ and $e^{-x/0}=0$.
+
+\begin{theorem}[Safety at any search length]
+\label{thm:safety}
+Under \cref{ass:fresh}, for every editor, every $K\ge1$, $T\in\mathbb N\cup\{\infty\}$, finite stopping time $\tau$, $m\ge1$ and $\delta\in(0,1]$, almost surely
+\begin{align}
+\label{eq:tail}
+\Pb\Bigl(p(v_{\hat J})\le p(v_0)-\delta\,\Big|\,\cH_\tau\Bigr)
+&\le\!\!\sum_{\substack{1\le j\le M\\ b_j-a_j\ge\delta}}\!\!\Bigl(1-\bigl(\sqrt{a_j}-\sqrt{b_j}\,\bigr)^{2}\Bigr)^{m}
+\!\le\bigl(n-s_D(v_0)\bigr)\,e^{-\frac{m\delta^{2}}{2\bar q}},\\
+\label{eq:mean}
+\Ex\Bigl[\bigl(p(v_0)-p(v_{\hat J})\bigr)_{+}\,\Big|\,\cH_\tau\Bigr]
+&\le\Bigl(1+\frac1e\Bigr)\sqrt{\frac{2\,\bar q\,\log(e M_+)}{m}} .
+\end{align}
+\end{theorem}
+
+\emph{In words:} neither the length of the search nor the number of proposals enters the bound on losing $\delta$ or more. The editor enters only through $\bar q\le1$, how often a kept version and the original disagree, so an editor that games its exam is covered too. For a typical run of our replication, with three kept edits, $\bar q=0.25$ and $m=300$, the sum in \eqref{eq:tail} puts the chance of losing ten points or more below 1\%. Two facts carry the proof (\cref{app:proofs}). Every acceptance raises an integer score that cannot exceed $n$, so a loop keeps at most $n-s_D(v_0)$ edits (\cref{lem:few}). Since the original wins ties, a harmful edit ships only by strictly beating it on fresh items, which a Chernoff bound controls (\cref{lem:pair}).
+
+\begin{theorem}[Fresh items do not replace the original]
+\label{thm:separation}
+For all $n,K\ge1$, $p_0\in(0,1)$ and $\delta\in(0,p_0)$ there are a law $P$, an original with $p(v_0)=p_0$, an editor whose proposals all have accuracy $p_0-\delta$, and constants $\pi,\rho\in(0,1)$ that depend on neither $T$ nor $m$, such that if $Z_1,\dots,Z_n$ are i.i.d.\ from $P$ and \cref{ass:fresh} holds, then for all finite $T\ge1$, $\tau=T$ and $m\ge1$
+\begin{gather}
+\label{eq:fail}
+\Pb\bigl(p(v_M)=p_0-\delta\bigr)=\Pb\bigl(p(v_{J^\circ})=p_0-\delta\bigr)\;\ge\;1-p_0^{\,n}-(1-\pi)^{KT},\\
+\label{eq:lean}
+\Pb\bigl(p(v_{\hat J})=p_0-\delta\bigr)\;\le\;n\,(1-p_0)\,\rho^{\,m},\qquad \lim_{m\to\infty}\frac1m\log\Pb\bigl(p(v_{\hat J})=p_0-\delta\bigr)=\log\rho .
+\end{gather}
+\end{theorem}
+
+\emph{In words:} there are loops in which the last version and the best re-tested edit are both regressions with a probability that climbs to $1-p_0^{\,n}$ as the search grows, and no number of fresh items helps. One more member in the line-up, the original, caps the risk at a level that falls exponentially in $m$ for every length of search. Computed exactly for this construction with $n=64$, $m=300$, $K=4$, $p_0=0.6$ and $\delta=0.1$, the last version is a regression with probability 0.78, 0.93 and 0.99 after 25, 100 and 1{,}000 generations, and Lean ships one with probability 0.0007, 0.0012 and 0.0019.
+
+\begin{theorem}[Price of the original's seat]
+\label{thm:premium}
+Under the conditions of \cref{thm:safety}, almost surely
+\begin{equation}
+\label{eq:premium}
+\Ex\Bigl[\bigl(p(v_{J^\circ})-p(v_{\hat J})\bigr)_+\;\Big|\;\cH_\tau\Bigr]\;\le\;\sqrt{\frac{\bar q}{e\,m}},\qquad\text{and}\qquad \Pb\bigl(v_{\hat J}\ne v_{J^\circ}\,\big|\,\cH_\tau\bigr)\;\le\;\exp\Bigl(-\frac{m\,\Delta^2}{2\,\bar q}\Bigr)
+\end{equation}
+whenever the best kept edit improves on the original by $\Delta=\max_{1\le j\le M}(a_j-b_j)>0$.
+\end{theorem}
+
+The theorems suggest three patterns to look for in real loops. The risk of the standard loop should climb with the length of the search while that of Lean stays low. Where all kept edits are harmful, more fresh items should not help a re-test that leaves out the original. And where some edit is clearly better, the original's seat should cost almost nothing. \Cref{sec:seat} finds all three.

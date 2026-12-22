@@ -1,0 +1,26 @@
+\begin{tabular}{@{}lrrrcccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Checks per run $\downarrow$} & \multicolumn{2}{c}{Gain (points) $\uparrow$} & & & \multicolumn{2}{c}{Below start $\downarrow$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){9-10}
+Alternative & Runs & Other & Lean & Other & Lean & Lean $-$ other [95\% CI] & $p$ & Other & Lean \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{Longer search} at the same number of checks} \\
+\addlinespace[2pt]
+Replication & 32 & 3,369 & \textbf{3,278} & 7.22 & \textbf{9.34} & $+$2.13 {\scriptsize [$+$0.70, $+$3.75]} & .007 & 15 & \textbf{0} \\
+Public logs & 298 & 9,161 & \textbf{8,967} & 9.94 & \textbf{10.60} & $+$0.66 {\scriptsize [$+$0.29, $+$1.03]} & .0005 & 61 & \textbf{18} \\
+Pilot & 24 & 2,469 & 2,469 & 0.43 & \textbf{1.92} & $+$1.49 {\scriptsize [$+$0.64, $+$2.36]} & .011 & 8 & \textbf{2} \\
+Allocation & 216 & 1,024 & 1,024 & $-$0.50 & \textbf{0.05} & $+$0.55 {\scriptsize [$+$0.29, $+$0.84]} & .0004 & 40 & \textbf{18} \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{A test at every step,} matched public runs} \\
+\addlinespace[2pt]
+McNemar test & 101 & 3,536 & \textbf{2,967} & 4.80 & \textbf{7.59} & $+$2.80 {\scriptsize [$+$1.64, $+$3.99]} & $<$.0001 & 3 & \textbf{2} \\
+Betting e-process & 29 & 3,811 & \textbf{2,664} & 4.01 & \textbf{6.20} & $+$2.18 {\scriptsize [$+$0.52, $+$4.09]} & .023 & \textbf{0} & 1 \\
+Split-half confirm & 61 & 3,690 & \textbf{3,182} & 6.91 & \textbf{8.59} & $+$1.68 {\scriptsize [$+$0.32, $+$3.02]} & .020 & 9 & \textbf{0} \\
+Empirical Bayes & 40 & 3,154 & \textbf{2,378} & 4.53 & \textbf{5.20} & $+$0.68 {\scriptsize [$-$0.93, $+$2.25]} & .433 & 9 & \textbf{2} \\
+Bayes, pilot prior & 62 & 3,882 & \textbf{3,216} & 6.74 & \textbf{8.59} & $+$1.84 {\scriptsize [$+$0.31, $+$3.42]} & .025 & 15 & \textbf{0} \\
+\addlinespace[2pt]
+All five rules & 293 & 3,616 & \textbf{2,954} & 5.53 & \textbf{7.55} & $+$2.01 {\scriptsize [$+$1.25, $+$2.80]} & $<$.0001 & 36 & \textbf{5} \\
+\quad 100 fresh items & 293 & 3,616 & \textbf{2,326} & 5.53 & \textbf{7.08} & $+$1.54 {\scriptsize [$+$0.80, $+$2.31]} & .0001 & 36 & \textbf{12.5} \\
+\quad 50 fresh items & 293 & 3,616 & \textbf{2,169} & 5.53 & \textbf{6.67} & $+$1.13 {\scriptsize [$+$0.41, $+$1.87]} & .003 & 36 & \textbf{16.0} \\
+\bottomrule
+\end{tabular}

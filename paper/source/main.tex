@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\usepackage[T1]{fontenc}
+\input{math_commands.tex}
+\usepackage{amsthm,amssymb,mathtools}
+\usepackage{booktabs,graphicx,xcolor,microtype,enumitem}
+\usepackage{algorithm,algpseudocode}
+\usepackage{hyperref,url}
+\usepackage[capitalize,noabbrev]{cleveref}
+\hypersetup{colorlinks=true,linkcolor=[HTML]{4B2E83},citecolor=[HTML]{4B2E83},urlcolor=[HTML]{4B2E83}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\crefname{assumption}{Assumption}{Assumptions}
+\crefname{algorithm}{Algorithm}{Algorithms}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Pb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator*{\amax}{arg\,max}
+\graphicspath{{./}}
+
+\title{Lean Recursive Self-Improvement:\\Guard the Exit, Not Every Step}
+\author{Anonymous authors}
+\iclrfinalcopy
+
+\begin{document}
+\maketitle
+\lhead{Preprint}
+
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/method}
+\input{sections/theory}
+\input{sections/results}
+\input{sections/related}
+
+\bibliography{refs}
+\bibliographystyle{iclr2027_conference}
+
+\appendix
+\input{sections/appendix}
+\end{document}

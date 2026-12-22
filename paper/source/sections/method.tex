@@ -1,0 +1,36 @@
+\section{Self-improving loops and what they cost}
+\label{sec:loop}
+
+A \emph{version} is an instruction that a solver follows. The loop holds one version at a time and owns a selection set $D$ of $n$ labelled items. In each generation an editor reads the held version together with a few items it got wrong and proposes $K$ rewrites. Each rewrite is scored on all of $D$, and the best one replaces the held version if its score is strictly higher. After $T$ generations the held version ships. We call this the \emph{standard loop}. Editor and solver can be one model, as in all our own runs.
+
+We count cost in \emph{checks}. One check is one version answering one item, which is one model call. \citet{rsitax2026} find that such verification takes 75 to 94\% of the tokens that three recent methods spend on improvement. A standard run spends $C_{\mathrm{std}}=n\bigl(1+\sum_{t\le T}K_t\bigr)$ checks, where $K_t\le K$ is the number of valid rewrites in generation $t$. The length of a version is a further cost, since every later query carries it. A run \emph{regresses}, or ends below its start, when it ships a version less accurate on held-out items than the original. We report gain, regressions, checks and length.
+
+\section{Lean RSI}
+\label{sec:method}
+
+\begin{algorithm}[t]
+\caption{Lean RSI. The loop is unchanged up to its stopping rule. Lines 9 and 10 are the exit.}
+\label{alg:lean}
+\begin{algorithmic}[1]
+\Require original $v_0$; editor; solver; selection items $D$ $(n)$; fresh items $A$ $(m)$; width $K$; horizon $T$; patience $r=5$
+\State $w\gets v_0$;\quad line-up $L\gets(v_0)$;\quad $\textit{quiet}\gets0$
+\For{$t=1,\dots,T$}
+  \State propose $K$ rewrites of $w$ from its failures on $D$, and score each of them on $D$
+  \State $e\gets$ the rewrite with the highest score on $D$
+  \If{$s_D(e)>s_D(w)$} $w\gets e$;\quad append $e$ to $L$;\quad $\textit{quiet}\gets0$
+  \Else\ $\textit{quiet}\gets\textit{quiet}+1$;\quad \textbf{if} $\textit{quiet}=r$ \textbf{then break}
+  \EndIf
+\EndFor
+\State score every version in $L$ once on $A$ \Comment{$m\,|L|$ checks}
+\State \Return the earliest version in $L$ with the highest score on $A$ \Comment{the original wins all ties}
+\end{algorithmic}
+\end{algorithm}
+
+Lean RSI changes when the loop ends and what it returns (\cref{alg:lean}). The search runs exactly as before. It halts when $r$ generations in a row have produced no kept edit, a sign that the selection set has little left to teach. The versions kept so far form a line-up, headed by the original, and every member is scored once on $m$ fresh items. The editor never sees these items, and their scores serve only the final choice. The version with the most correct answers ships, and a tie goes to the earliest member of the line-up. An edit therefore has to beat the original outright on untouched data.
+
+If the loop stops at generation $\tau$ with $M$ kept edits, Lean spends
+\begin{equation}
+\label{eq:cost}
+C_{\mathrm{Lean}}=n\Bigl(1+\sum\nolimits_{t\le\tau}K_t\Bigr)+m\,(M+1)
+\end{equation}
+checks, fewer than the standard loop exactly when $m\,(M+1)<n\sum_{\tau<t\le T}K_t$. Any other stopping rule may replace the patience rule, including a fixed number of generations, and the guarantee in \cref{sec:theory} covers all of them. The line-up can also be cut to the original and the last version, a variant we call \emph{two finalists}, which caps the exit test at $2m$ checks.

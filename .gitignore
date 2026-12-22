@@ -4,3 +4,6 @@ __pycache__/
 data/hu_tang/winners_curse_supplement/results/
 data/hu_tang/winners_curse_supplement/logs/
 live/results/llm_cache.sqlite*
+# LaTeX build files
+paper/source/main.*
+!paper/source/main.tex

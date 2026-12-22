@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="364" viewBox="0 0 792 364"><rect width="100%" height="100%" fill="white"/><text x="0.00" y="16.00" font-family="Fira Sans" font-size="17" font-weight="600" fill="#1F2430" text-anchor="start" xml:space="preserve">a</text>
+<text x="16.30" y="16.00" font-family="Fira Sans" font-size="16.5" font-weight="500" fill="#1F2430" text-anchor="start" xml:space="preserve">The loop grades itself</text>
+<text x="0.00" y="34.00" font-family="Fira Sans" font-size="13.6" font-weight="400" fill="#5B6270" text-anchor="start" xml:space="preserve">Banking77, mean of 16 runs</text>
+<line x1="32.00" y1="217.00" x2="175.75" y2="217.00" stroke="#D1D5DB" stroke-width="0.8" stroke-linecap="round"/>
+<text x="26.00" y="221.50" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="end" xml:space="preserve">−5</text>
+<line x1="32.00" y1="184.00" x2="175.75" y2="184.00" stroke="#D1D5DB" stroke-width="0.8" stroke-linecap="round"/>
+<text x="26.00" y="188.50" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="end" xml:space="preserve">0</text>
+<line x1="32.00" y1="151.00" x2="175.75" y2="151.00" stroke="#D1D5DB" stroke-width="0.8" stroke-linecap="round"/>
+<text x="26.00" y="155.50" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="end" xml:space="preserve">+5</text>
+<line x1="32.00" y1="118.00" x2="175.75" y2="118.00" stroke="#D1D5DB" stroke-width="0.8" stroke-linecap="round"/>
+<text x="26.00" y="122.50" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="end" xml:space="preserve">+10</text>
+<line x1="32.00" y1="85.00" x2="175.75" y2="85.00" stroke="#D1D5DB" stroke-width="0.8" stroke-linecap="round"/>
+<text x="26.00" y="89.50" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="end" xml:space="preserve">+15</text>
+<polygon points="32.00,184.00 37.75,153.06 43.50,142.11 49.25,135.02 55.00,125.35 60.75,118.90 66.50,110.52 72.25,102.79 78.00,100.86 83.75,96.34 89.50,95.70 95.25,93.77 101.00,93.77 106.75,93.77 112.50,93.12 118.25,93.12 124.00,93.12 129.75,90.54 135.50,87.96 141.25,87.96 147.00,85.39 152.75,85.39 158.50,84.74 164.25,79.59 170.00,78.94 175.75,78.94 175.75,214.94 170.00,214.94 164.25,216.31 158.50,214.66 152.75,213.29 147.00,213.29 141.25,212.74 135.50,212.74 129.75,214.53 124.00,212.05 118.25,212.05 112.50,212.05 106.75,212.19 101.00,212.19 95.25,212.19 89.50,212.60 83.75,212.33 78.00,212.74 72.25,211.50 66.50,212.46 60.75,212.88 55.00,210.81 49.25,210.26 43.50,208.34 37.75,199.12 32.00,184.00" fill="#C2455E" opacity="0.09"/>
+<line x1="32.00" y1="184.00" x2="175.75" y2="184.00" stroke="#D4880F" stroke-width="2.0" stroke-linecap="round"/>
+<path d="M32.00,184.00L37.75,153.06L43.50,142.11L49.25,135.02L55.00,125.35L60.75,118.90L66.50,110.52L72.25,102.79L78.00,100.86L83.75,96.34L89.50,95.70L95.25,93.77L101.00,93.77L106.75,93.77L112.50,93.12L118.25,93.12L124.00,93.12L129.75,90.54L135.50,87.96L141.25,87.96L147.00,85.39L152.75,85.39L158.50,84.74L164.25,79.59L170.00,78.94L175.75,78.94" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M32.00,184.00L37.75,199.12L43.50,208.34L49.25,210.26L55.00,210.81L60.75,212.88L66.50,212.46L72.25,211.50L78.00,212.74L83.75,212.33L89.50,212.60L95.25,212.19L101.00,212.19L106.75,212.19L112.50,212.05L118.25,212.05L124.00,212.05L129.75,214.53L135.50,212.74L141.25,212.74L147.00,213.29L152.75,213.29L158.50,214.66L164.25,216.31L170.00,214.94L175.75,214.94" fill="none" stroke="#C2455E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="183.75" y="77.94" font-family="Fira Sans" font-size="15" font-weight="600" fill="#6B7280" text-anchor="start" xml:space="preserve">+15.9</text>
+<text x="183.75" y="93.94" font-family="Fira Sans" font-size="13.4" font-weight="400" fill="#6B7280" text-anchor="start" xml:space="preserve">its own</text>
+<text x="183.75" y="108.94" font-family="Fira Sans" font-size="13.4" font-weight="400" fill="#6B7280" text-anchor="start" xml:space="preserve">score</text>
+<text x="183.75" y="211.94" font-family="Fira Sans" font-size="15" font-weight="600" fill="#C2455E" text-anchor="start" xml:space="preserve">−4.7</text>
+<text x="183.75" y="227.94" font-family="Fira Sans" font-size="13.4" font-weight="400" fill="#C2455E" text-anchor="start" xml:space="preserve">real</text>
+<text x="183.75" y="242.94" font-family="Fira Sans" font-size="13.4" font-weight="400" fill="#C2455E" text-anchor="start" xml:space="preserve">accuracy</text>
+<text x="85.47" y="199.00" font-family="Fira Sans" font-size="13.2" font-weight="500" fill="#D4880F" text-anchor="start" xml:space="preserve">original</text>
+<line x1="32.00" y1="231.52" x2="32.00" y2="235.52" stroke="#5B6270" stroke-width="1" stroke-linecap="round"/>
+<line x1="60.75" y1="231.52" x2="60.75" y2="235.52" stroke="#5B6270" stroke-width="1" stroke-linecap="round"/>
+<line x1="89.50" y1="231.52" x2="89.50" y2="235.52" stroke="#5B6270" stroke-width="1" stroke-linecap="round"/>
+<line x1="118.25" y1="231.52" x2="118.25" y2="235.52" stroke="#5B6270" stroke-width="1" stroke-linecap="round"/>
+<line x1="147.00" y1="231.52" x2="147.00" y2="235.52" stroke="#5B6270" stroke-width="1" stroke-linecap="round"/>
+<line x1="175.75" y1="231.52" x2="175.75" y2="235.52" stroke="#5B6270" stroke-width="1" stroke-linecap="round"/>
+<line x1="32.00" y1="231.52" x2="175.75" y2="231.52" stroke="#5B6270" stroke-width="1" stroke-linecap="round"/>
+<text x="32.00" y="249.52" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="middle" xml:space="preserve">0</text>
+<text x="89.50" y="249.52" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="middle" xml:space="preserve">10</text>
+<text x="147.00" y="249.52" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="middle" xml:space="preserve">20</text>
+<text x="103.88" y="264.52" font-family="Fira Sans" font-size="13.6" font-weight="400" fill="#5B6270" text-anchor="middle" xml:space="preserve">generation</text>
+<text x="0.00" y="54.00" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="start" xml:space="preserve">points gained</text>
+<text x="268.00" y="16.00" font-family="Fira Sans" font-size="17" font-weight="600" fill="#1F2430" text-anchor="start" xml:space="preserve">b</text>
+<text x="285.13" y="16.00" font-family="Fira Sans" font-size="16.5" font-weight="500" fill="#1F2430" text-anchor="start" xml:space="preserve">Lean RSI: let the loop run, then guard the exit</text>
+<circle cx="276.00" cy="40.00" r="8.6" fill="#1F2430" stroke="white" stroke-width="0"/>
+<text x="276.00" y="44.60" font-family="Fira Sans" font-size="12.8" font-weight="600" fill="white" text-anchor="middle" xml:space="preserve">1</text>
+<text x="290.00" y="45.00" font-family="Fira Sans" font-size="14.6" font-weight="500" fill="#1F2430" text-anchor="start" xml:space="preserve">Search as usual</text>
+<circle cx="475.00" cy="40.00" r="8.6" fill="#1F2430" stroke="white" stroke-width="0"/>
+<text x="475.00" y="44.60" font-family="Fira Sans" font-size="12.8" font-weight="600" fill="white" text-anchor="middle" xml:space="preserve">2</text>
+<text x="489.00" y="45.00" font-family="Fira Sans" font-size="14.6" font-weight="500" fill="#1F2430" text-anchor="start" xml:space="preserve">Stop when quiet</text>
+<circle cx="613.00" cy="40.00" r="8.6" fill="#1F2430" stroke="white" stroke-width="0"/>
+<text x="613.00" y="44.60" font-family="Fira Sans" font-size="12.8" font-weight="600" fill="white" text-anchor="middle" xml:space="preserve">3</text>
+<text x="627.00" y="45.00" font-family="Fira Sans" font-size="14.6" font-weight="500" fill="#1F2430" text-anchor="start" xml:space="preserve">Test the whole line-up</text>
+<line x1="292.00" y1="208.00" x2="574.20" y2="208.00" stroke="#D1D5DB" stroke-width="0.8" stroke-linecap="round"/>
+<text x="286.00" y="212.50" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="end" xml:space="preserve">25</text>
+<line x1="292.00" y1="148.00" x2="574.20" y2="148.00" stroke="#D1D5DB" stroke-width="0.8" stroke-linecap="round"/>
+<text x="286.00" y="152.50" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="end" xml:space="preserve">35</text>
+<line x1="292.00" y1="88.00" x2="574.20" y2="88.00" stroke="#D1D5DB" stroke-width="0.8" stroke-linecap="round"/>
+<text x="286.00" y="92.50" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="end" xml:space="preserve">45</text>
+<rect x="483.70" y="78.40" width="90.50" height="150.00" rx="4" fill="#F3F0F9" stroke="none" stroke-width="1.0" opacity="1"/>
+<circle cx="317.30" cy="170.50" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="317.30" cy="208.00" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="317.30" cy="179.88" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="336.60" cy="217.38" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="336.60" cy="151.75" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="336.60" cy="142.38" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="355.90" cy="142.38" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="355.90" cy="151.75" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="355.90" cy="133.00" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="351.50" cy="133.00" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="375.20" cy="161.12" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="370.80" cy="161.12" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="375.20" cy="142.38" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="370.80" cy="142.38" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="394.50" cy="133.00" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="394.50" cy="142.38" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="394.50" cy="170.50" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="394.50" cy="161.12" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="413.80" cy="133.00" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="409.40" cy="133.00" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="418.20" cy="133.00" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="433.10" cy="133.00" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="433.10" cy="123.62" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="433.10" cy="142.38" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="452.40" cy="151.75" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="452.40" cy="142.38" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="452.40" cy="179.88" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="448.00" cy="142.38" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="471.70" cy="161.12" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="471.70" cy="217.38" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="471.70" cy="133.00" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="491.00" cy="123.62" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="491.00" cy="189.25" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="491.00" cy="114.25" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="486.60" cy="123.62" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="510.30" cy="104.88" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="510.30" cy="95.50" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="510.30" cy="114.25" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="510.30" cy="123.62" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="529.60" cy="95.50" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="529.60" cy="123.62" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="529.60" cy="114.25" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="525.20" cy="114.25" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="548.90" cy="142.38" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="548.90" cy="104.88" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="548.90" cy="123.62" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="544.50" cy="123.62" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="568.20" cy="123.62" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="568.20" cy="161.12" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="563.80" cy="123.62" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<circle cx="568.20" cy="114.25" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<path d="M298.0,161.1L317.3,161.1L317.3,142.4L336.6,142.4L336.6,133.0L355.9,133.0L375.2,133.0L394.5,133.0L413.8,133.0L413.8,123.6L433.1,123.6L433.1,104.9L452.4,104.9L471.7,104.9L471.7,95.5L491.0,95.5L510.3,95.5L529.6,95.5L548.9,95.5L568.2,95.5" fill="none" stroke="#4B2E83" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="298.00" cy="161.12" r="10.5" fill="#D4880F" stroke="white" stroke-width="1.6"/>
+<text x="292.06" y="164.88" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="298.36" y="166.88" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">0</text>
+<circle cx="317.30" cy="142.38" r="10.5" fill="#4B2E83" stroke="white" stroke-width="1.6"/>
+<text x="311.96" y="146.12" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="318.26" y="148.12" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">1</text>
+<circle cx="336.60" cy="133.00" r="10.5" fill="#4B2E83" stroke="white" stroke-width="1.6"/>
+<text x="330.98" y="136.75" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="337.28" y="138.75" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">2</text>
+<circle cx="413.80" cy="123.62" r="10.5" fill="#4B2E83" stroke="white" stroke-width="1.6"/>
+<text x="408.16" y="127.38" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="414.46" y="129.38" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">3</text>
+<circle cx="433.10" cy="104.88" r="10.5" fill="#4B2E83" stroke="white" stroke-width="1.6"/>
+<text x="427.27" y="108.62" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="433.57" y="110.62" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">4</text>
+<circle cx="471.70" cy="95.50" r="10.5" fill="#4B2E83" stroke="white" stroke-width="1.6"/>
+<text x="466.02" y="99.25" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="472.31" y="101.25" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">5</text>
+<line x1="574.20" y1="78.40" x2="574.20" y2="228.40" stroke="#4B2E83" stroke-width="2.4" stroke-linecap="round"/>
+<text x="529.95" y="208.60" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#4B2E83" text-anchor="middle" xml:space="preserve">5 without a</text>
+<text x="529.95" y="223.60" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#4B2E83" text-anchor="middle" xml:space="preserve">kept edit</text>
+<text x="298.00" y="246.00" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="middle" xml:space="preserve">0</text>
+<text x="394.50" y="246.00" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="middle" xml:space="preserve">5</text>
+<text x="491.00" y="246.00" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="middle" xml:space="preserve">10</text>
+<text x="568.20" y="246.00" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="middle" xml:space="preserve">14</text>
+<text x="359.76" y="263.00" font-family="Fira Sans" font-size="13.6" font-weight="400" fill="#5B6270" text-anchor="middle" xml:space="preserve">generation</text>
+<text x="264.00" y="66.00" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="start" xml:space="preserve">own score (%), same 64 items</text>
+<circle cx="436.96" cy="258.60" r="2.5" fill="white" stroke="#9AA1AD" stroke-width="1.1"/>
+<text x="444.96" y="263.00" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="start" xml:space="preserve">rejected edit</text>
+<text x="605.00" y="66.00" font-family="Fira Sans" font-size="13.2" font-weight="400" fill="#5B6270" text-anchor="start" xml:space="preserve">correct on 300 fresh items</text>
+<rect x="601.00" y="78.50" width="191.00" height="27.00" rx="5" fill="#FBF1DF" stroke="none" stroke-width="1.0" opacity="1"/>
+<line x1="579.20" y1="139.50" x2="589.00" y2="139.50" stroke="#4B2E83" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="597.00,139.50 589.00,143.50 589.00,135.50" fill="#4B2E83" opacity="1"/>
+<line x1="631.00" y1="92.00" x2="746.20" y2="92.00" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<circle cx="616.00" cy="92.00" r="10.5" fill="#D4880F" stroke="white" stroke-width="1.6"/>
+<text x="610.06" y="95.75" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="616.36" y="97.75" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">0</text>
+<circle cx="741.60" cy="92.00" r="4.6" fill="#D4880F" stroke="white" stroke-width="1"/>
+<text x="788.00" y="96.80" font-family="Fira Sans" font-size="14" font-weight="600" fill="#D4880F" text-anchor="end" xml:space="preserve">129</text>
+<line x1="631.00" y1="118.20" x2="746.20" y2="118.20" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<circle cx="616.00" cy="118.20" r="10.5" fill="#4B2E83" stroke="white" stroke-width="1.6"/>
+<text x="610.66" y="121.95" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="616.96" y="123.95" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">1</text>
+<circle cx="691.00" cy="118.20" r="4.6" fill="#4B2E83" stroke="white" stroke-width="1"/>
+<text x="788.00" y="123.00" font-family="Fira Sans" font-size="14" font-weight="400" fill="#1F2430" text-anchor="end" xml:space="preserve">118</text>
+<line x1="631.00" y1="144.40" x2="746.20" y2="144.40" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<circle cx="616.00" cy="144.40" r="10.5" fill="#4B2E83" stroke="white" stroke-width="1.6"/>
+<text x="610.38" y="148.15" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="616.68" y="150.15" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">2</text>
+<circle cx="695.60" cy="144.40" r="4.6" fill="#4B2E83" stroke="white" stroke-width="1"/>
+<text x="788.00" y="149.20" font-family="Fira Sans" font-size="14" font-weight="400" fill="#1F2430" text-anchor="end" xml:space="preserve">119</text>
+<line x1="631.00" y1="170.60" x2="746.20" y2="170.60" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<circle cx="616.00" cy="170.60" r="10.5" fill="#4B2E83" stroke="white" stroke-width="1.6"/>
+<text x="610.36" y="174.35" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="616.66" y="176.35" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">3</text>
+<circle cx="663.40" cy="170.60" r="4.6" fill="#4B2E83" stroke="white" stroke-width="1"/>
+<text x="788.00" y="175.40" font-family="Fira Sans" font-size="14" font-weight="400" fill="#1F2430" text-anchor="end" xml:space="preserve">112</text>
+<line x1="631.00" y1="196.80" x2="746.20" y2="196.80" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<circle cx="616.00" cy="196.80" r="10.5" fill="#4B2E83" stroke="white" stroke-width="1.6"/>
+<text x="610.17" y="200.55" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="616.47" y="202.55" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">4</text>
+<circle cx="686.40" cy="196.80" r="4.6" fill="#4B2E83" stroke="white" stroke-width="1"/>
+<text x="788.00" y="201.60" font-family="Fira Sans" font-size="14" font-weight="400" fill="#1F2430" text-anchor="end" xml:space="preserve">117</text>
+<line x1="631.00" y1="223.00" x2="746.20" y2="223.00" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<circle cx="616.00" cy="223.00" r="10.5" fill="#4B2E83" stroke="white" stroke-width="1.6"/>
+<text x="610.32" y="226.75" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="616.61" y="228.75" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">5</text>
+<circle cx="700.20" cy="223.00" r="4.6" fill="#4B2E83" stroke="white" stroke-width="1"/>
+<text x="788.00" y="227.80" font-family="Fira Sans" font-size="14" font-weight="400" fill="#1F2430" text-anchor="end" xml:space="preserve">120</text>
+<text x="605.00" y="261.00" font-family="Fira Sans" font-size="14.6" font-weight="600" fill="#D4880F" text-anchor="start" xml:space="preserve">Ship v</text>
+<text x="645.50" y="264.00" font-family="Fira Sans" font-size="11.5" font-weight="600" fill="#D4880F" text-anchor="start" xml:space="preserve">0</text>
+<text x="653.50" y="261.00" font-family="Fira Sans" font-size="14.6" font-weight="600" fill="#D4880F" text-anchor="start" xml:space="preserve">: the original wins</text>
+<line x1="0.00" y1="277.00" x2="792.00" y2="277.00" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<circle cx="11.00" cy="303.00" r="10.5" fill="#D4880F" stroke="white" stroke-width="1.6"/>
+<text x="5.06" y="306.75" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="11.36" y="308.75" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">0</text>
+<text x="30.00" y="307.50" font-family="Fira Mono" font-size="13.4" font-weight="400" fill="#1F2430" text-anchor="start" xml:space="preserve">“Classify the customer message.”</text>
+<circle cx="11.00" cy="333.00" r="10.5" fill="#4B2E83" stroke="white" stroke-width="1.6"/>
+<text x="5.32" y="336.75" font-family="Fira Sans" font-size="12.5" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">v</text>
+<text x="11.61" y="338.75" font-family="Fira Sans" font-size="9.8" font-weight="500" fill="white" text-anchor="start" xml:space="preserve">5</text>
+<text x="30.00" y="337.50" font-family="Fira Mono" font-size="13.4" font-weight="400" fill="#1F2430" text-anchor="start" xml:space="preserve">“Classify the customer message. … If the message is ambiguous or the label set is not</text>
+<text x="30.00" y="354.50" font-family="Fira Mono" font-size="13.4" font-weight="400" fill="#1F2430" text-anchor="start" xml:space="preserve"> exhaustive, select the label that is mentioned the most frequently in the response, …”</text>
+<text x="330.00" y="307.50" font-family="Fira Sans" font-size="14.2" font-weight="400" fill="#5B6270" text-anchor="start" xml:space="preserve">v5 against v0:  own score </text>
+<text x="492.52" y="307.50" font-family="Fira Sans" font-size="14.2" font-weight="600" fill="#6B7280" text-anchor="start" xml:space="preserve">32.8 → 43.8</text>
+<text x="564.78" y="307.50" font-family="Fira Sans" font-size="14.2" font-weight="400" fill="#5B6270" text-anchor="start" xml:space="preserve">,  real accuracy </text>
+<text x="663.26" y="307.50" font-family="Fira Sans" font-size="14.2" font-weight="600" fill="#C2455E" text-anchor="start" xml:space="preserve">42.3 → 39.0</text></svg>

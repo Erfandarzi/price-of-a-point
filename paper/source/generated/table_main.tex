@@ -1,0 +1,27 @@
+\begin{tabular}{@{}lccccccrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Held-out gain (points) $\uparrow$} & Difference from & Below & Checks & Added \\
+\cmidrule(lr){2-5}
+Exit rule & All & Banking & GSM8K & TREC & standard [95\% CI] & start $\downarrow$ & (\%) $\downarrow$ & length $\downarrow$ \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Replication:} 32 paired runs, protocol fixed in advance, length in tokens} \\
+\addlinespace[2pt]
+Standard loop & 7.22 & $-$4.69 & -- & 19.13 & -- & 15/32 & 100 & 164 \\
+Early stopping & 6.77 & $-$4.08 & -- & 17.63 & $-$0.45 {\scriptsize [$-$1.26, $+$0.41]} & 13/32 & 47 & 141 \\
+Lean without original & 7.02 & $-$4.15 & -- & 18.19 & $-$0.20 {\scriptsize [$-$1.14, $+$0.77]} & 13/32 & 74 & 115 \\
+Lean, two finalists & 8.81 & 0.00 & -- & 17.63 & $+$1.59 {\scriptsize [$+$0.06, $+$3.32]} & 0/32 & 65 & 81 \\
+\textbf{Lean} & 9.09 & 0.00 & -- & 18.19 & $+$1.88 {\scriptsize [$+$0.32, $+$3.58]} & 0/32 & 83 & 75 \\
+\textbf{Lean, equal checks} & 9.34 & 0.00 & -- & 18.69 & $+$2.13 {\scriptsize [$+$0.70, $+$3.75]} & 0/32 & 97 & 89 \\
+Lean, full search & 9.60 & 0.00 & -- & 19.21 & $+$2.39 {\scriptsize [$+$1.07, $+$3.94]} & 0/32 & 143 & 95 \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Public logs:} 298 paired runs of the standard loop, length in characters} \\
+\addlinespace[2pt]
+Standard loop & 9.94 & 1.05 & 1.56 & 18.88 & -- & 61/298 & 100 & 519 \\
+Early stopping & 9.24 & 1.30 & 1.36 & 17.38 & $-$0.70 {\scriptsize [$-$1.10, $-$0.30]} & 57/298 & 54 & 477 \\
+Lean without original & 9.60 & 1.56 & 2.05 & 17.69 & $-$0.33 {\scriptsize [$-$0.78, $+$0.12]} & 53/298 & 62 & 447 \\
+Lean, two finalists & 9.65 & 2.07 & 1.89 & 17.49 & $-$0.29 {\scriptsize [$-$0.73, $+$0.14]} & 16/298 & 60 & 398 \\
+\textbf{Lean} & 9.93 & 2.07 & 2.65 & 17.80 & $-$0.01 {\scriptsize [$-$0.47, $+$0.47]} & 18/298 & 65 & 392 \\
+\textbf{Lean, equal checks} & 10.60 & 2.13 & 3.13 & 18.94 & $+$0.66 {\scriptsize [$+$0.29, $+$1.03]} & 18/298 & 98 & 423 \\
+Lean, full search & 10.79 & 2.13 & 3.19 & 19.31 & $+$0.86 {\scriptsize [$+$0.55, $+$1.19]} & 18/298 & 113 & 428 \\
+\bottomrule
+\end{tabular}
