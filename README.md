@@ -8,16 +8,19 @@ HyperAgents) and proposes Lean self-improvement: stop early, re-test the kept ve
 items, and ship the best and shortest. Paper 2 compares the lifetime price of a point across prompt
 loops, reinforcement learning and weight updates.
 
-## Status (21 Dec 2026)
+## Status (22 Dec 2026)
 
-Paper 1's log analysis is done, and 32 pre-registered live runs of a local Qwen2.5-1.5B model are in
-progress; `live/results/` holds the runs finished so far. Paper 2 is a plan; nothing has been run.
+Paper 1's log analysis is done, and eight pre-registered studies have run on an H100, including a
+32-run replication of Lean and a 216-run scale study with compute costs; `RESULTS_H100.md`
+summarises them (the raw GPU records are kept private). `live/results/` holds the five runs finished
+on the laptop before the work moved to the GPU. Paper 2 is a plan, with first cost measurements in.
 
 | File | Contents |
 |---|---|
 | `PLAN.md` | Paper 1 plan: question, hypotheses, measures, timeline |
 | `RESULTS.md` | every Paper 1 analysis on the public logs, including failed predictions |
 | `RESULTS_DEEP.md` | why loops stall: contested vs unreachable items, treadmill on code agents, edit length |
+| `RESULTS_H100.md` | summary of eight pre-registered GPU studies: Lean replication, scale and compute costs, improving the improver |
 | `PREREG_sealed_half.md`, `PREREG_live.md` | predictions written before the sealed data and the live runs |
 | `PAPER2_PLAN.md` | Paper 2 plan |
 | `RUNBOOK_H100.md` | how to continue on a GPU machine |

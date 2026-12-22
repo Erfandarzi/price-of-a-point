@@ -14,6 +14,7 @@ import markdown
 DOCS = [  # (source file, page, nav title)
     ("RESULTS.md", "doc-results.html", "Paper 1: results so far"),
     ("RESULTS_DEEP.md", "doc-deep.html", "Paper 1: deeper analysis"),
+    ("RESULTS_H100.md", "doc-h100.html", "Results from the GPU runs"),
     ("PREREG_sealed_half.md", "doc-prereg-sealed.html", "Paper 1: sealed-half predictions"),
     ("PREREG_live.md", "doc-prereg-live.html", "Paper 1: live-run predictions"),
     ("PAPER2_PLAN.md", "doc-paper2.html", "Paper 2: plan"),
