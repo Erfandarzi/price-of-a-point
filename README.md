@@ -17,6 +17,7 @@ on the laptop before the work moved to the GPU. Paper 2 is a plan, with first co
 
 | File | Contents |
 |---|---|
+| **`RESEARCH_PROGRAM.md`** | **next experiments: the RSI scorecard, Lean RSI, Compact RSI, acceleration and scale, prompts vs weights, Compile RSI** |
 | `PLAN.md` | Paper 1 plan: question, hypotheses, measures, timeline |
 | `RESULTS.md` | every Paper 1 analysis on the public logs, including failed predictions |
 | `RESULTS_DEEP.md` | why loops stall: contested vs unreachable items, treadmill on code agents, edit length |
