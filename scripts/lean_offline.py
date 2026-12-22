@@ -69,7 +69,7 @@ def main(results: str) -> None:
         gens, arts = rec["gens"], rec["artifacts"]
         if any(not g.get("inc_gbits") for g in gens):
             continue
-        checks = np.cumsum([0] + [int(g.get("evals") or 0) for g in gens])
+        checks = np.array([0] + [int(g.get("evals") or 0) for g in gens])  # evals is cumulative
         full_i = len(gens) - 1
         stop_i = patience_stop(gens)
         seed_b = acc(rec["seed_gbits"], 1)

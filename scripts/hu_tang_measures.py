@@ -66,7 +66,7 @@ def main(results_dir: str, out_dir: str) -> None:
         for i, g in enumerate(gens):
             gold, sel = bits_mean(g["inc_gbits"]), bits_mean(g["inc_dbits"])
             traj.append((g["gen"], checks, gold, sel, len(arts.get(g["inc_h"], ""))))
-            checks += int(g.get("evals") or 0)
+            checks = int(g.get("evals") or 0)  # evals is the cumulative check count
             if g["accepted"] and i + 1 < len(gens) and gens[i + 1]["inc_gbits"]:
                 before, after = g["inc_gbits"], gens[i + 1]["inc_gbits"]
                 w, b = flips(before, after)

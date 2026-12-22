@@ -55,7 +55,7 @@ def rows(results: Path, which: str):
             continue
         T = len(gens)
         cut = int(np.ceil(T / 3))
-        checks = np.cumsum([0] + [int(g.get("evals") or 0) for g in gens])
+        checks = np.array([0] + [int(g.get("evals") or 0) for g in gens])  # evals is cumulative
         early_levs = [lev(gens[i]["inc_gbits"], gens[i + 1]["inc_gbits"], 0)
                       for i in range(cut) if gens[i]["accepted"] and i + 1 < T]
         inc_cut, inc_end = gens[cut]["inc_gbits"], gens[-1]["inc_gbits"]

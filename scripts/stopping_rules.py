@@ -97,7 +97,7 @@ RULES = [never, fixed_third, patience(3), patience(5), reported_price(10.0)]
 def main(results: str, which: str = "explore") -> None:
     rows = []
     for name, a, gens in load(Path(results), which):
-        checks = np.cumsum([0] + [int(g.get("evals") or 0) for g in gens])
+        checks = np.array([0] + [int(g.get("evals") or 0) for g in gens])  # evals is cumulative
         gold = [acc(g["inc_gbits"]) for g in gens]
         full_i = len(gens) - 1
         for rule in RULES:
