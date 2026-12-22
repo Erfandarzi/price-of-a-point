@@ -1,14 +1,32 @@
-# Runbook: picking the work up on an H100
+# Runbook: picking the work up on a GPU machine
 
-Written 2026-12-21.
+Written 2026-12-21; updated 2026-12-22.
 
-## What the H100 is for
+## First job: finish the 32 pre-registered live runs
 
-The 32 pre-registered live runs for Paper 1 stay on the laptop's llama.cpp server
-(Qwen2.5-1.5B-Instruct, Q8_0), because every method in that comparison has to be scored on
-the same backend: vLLM and llama.cpp decode slightly differently. The H100 is for Paper 2,
-which needs model training (RL and small fine-tunes), and for any extra Paper 1 seeds, which
-should then be run as a separate, clearly labelled batch on that backend alone.
+The laptop finished 5 of the 32 runs in `PREREG_live.md` (TREC, n = 16, seeds 101 to 105;
+they are in `live/results/runs/`) and was then stopped. Finish the other 27 on the GPU
+machine with the same backend the pre-registration names: llama.cpp serving
+Qwen2.5-1.5B-Instruct Q8_0 on port 8081. Do not switch to vLLM for these runs, because vLLM
+and llama.cpp decode slightly differently and every run in the comparison must share one
+backend.
+
+    # build llama.cpp with CUDA (https://github.com/ggml-org/llama.cpp), then:
+    llama-server -hf Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q8_0 --host 127.0.0.1 --port 8081 \
+      -np 16 -c 65536 -ngl 99 &
+    curl -s http://127.0.0.1:8081/health          # wait for {"status":"ok"}
+    pip install numpy scipy pandas aiohttp
+    bash live/run_batch.sh                         # skips the 5 finished runs
+
+The batch writes one JSON per run to `live/results/runs/` and a progress line per run to
+`live/results/batch.log`. On the laptop a run took 13 to 80 minutes; on a GPU it should be much
+faster. When it finishes, zip `live/results/` and upload it, or push it to the repository.
+
+## Then: Paper 2 and scaling
+
+The GPU machine is also for Paper 2, which needs model training (RL and small fine-tunes),
+and for the model-size sweep. Runs outside the pre-registered 32 should go in their own,
+clearly labelled batch, with their own seeds and backend tag.
 
 ## 1. Code and data
 
