@@ -5,7 +5,7 @@
 | Paper | Biggest gap | What closes it |
 |---|---|---|
 | Constant Share | Its 4% rule is barely tested at the largest workload. At 262,144 calls, 56 of 466 runs reach 4% and none goes past 10%. | 80 loops of 160 rounds |
-| Version Routing | 79% of the lead comes from Qwen2.5 1.5B on classification, where a linear classifier does better still. Qwen3.5 4B, the strongest solver, shows no lead. | The same loops, with stronger solvers and harder tasks |
+| Version Routing | 79% of the lead across the 11 pools comes from Qwen2.5 1.5B on classification, where a linear classifier does better still. With Qwen3.5 4B, the strongest solver in the pools, the lead is gone once all versions are in, though it is 2.1 points inside single searches. | The same loops, with stronger solvers and harder tasks |
 | Exit Testing | It has never run live around an optimizer that people use, only around simple loops with solvers of 1.5B to 7B. | GEPA and MIPROv2, with and without the exit test |
 
 ## 1. Constant Share
@@ -16,7 +16,7 @@
 
 ## 2. Version Routing
 
-- **Runs:** the loops above, plus 20 loops of 25 rounds for each task and solver, because long loops keep few versions.
+- **Runs:** the loops above, plus 20 loops of 25 rounds for each task and solver, because long loops keep few versions. Every pool needs at least 128.
 - **Solvers:** two model families other than Qwen, the stronger one at least as accurate as Qwen3.5 4B.
 - **Tasks:** TREC and MMLU-Pro for the main test, GSM8K and code for a second one.
 - **Main test:** routing over all kept versions against the single best one. Both choose from the same 600 questions and are tested on at least 3,000 others.
@@ -30,4 +30,4 @@
 
 ## Where to start
 
-The code is in this repository: `selfimprove.py`, `gepa_study.py` and `mipro_study.py` in `live/code`, with `RUNBOOK_H100.md` for the GPU setup. MMLU-Pro and code still have to be added as tasks. The loops take about 7 million model calls. Write the predictions down and date them before the first run, and report every run.
+The code is in this repository: `selfimprove.py`, `gepa_study.py` and `mipro_study.py` in `live/code`, with `RUNBOOK_H100.md` for the GPU setup. MMLU-Pro and code still have to be added as tasks. MMLU-Pro repeats some questions, so drop the repeats before the split. The loops take about 7 million model calls. Write the predictions down and date them before the first run, and report every run.
