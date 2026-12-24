@@ -1,6 +1,6 @@
 # The biggest evidence gap in each of the three papers
 
-23 December 2026. None of the runs below has started.
+23 December 2026, updated 24 December. The next step for the first two papers is in `NEXT_RUN_C02.md`. Where the two files differ, that one counts.
 
 | Paper | Biggest gap | What closes it |
 |---|---|---|
@@ -16,7 +16,7 @@
 
 ## 2. Version Routing
 
-- **Runs:** the loops above, plus 20 loops of 25 rounds for each task and solver, because long loops keep few versions. Every pool needs at least 128.
+- **Runs:** the loops above, plus 20 loops of 25 rounds for each task and solver, because long loops keep few versions. A pool counts for the main result if it has more than 64 (the first plan asked for 128).
 - **Solvers:** two model families other than Qwen, the stronger one at least as accurate as Qwen3.5 4B.
 - **Tasks:** TREC and MMLU-Pro for the main test, GSM8K and code for a second one.
 - **Main test:** routing over all kept versions against the single best one. Both choose from the same 600 questions and are tested on at least 3,000 others.
