@@ -33,13 +33,21 @@ These are goals, not recipes. You know the code, the models and the cluster bett
 
 **Relation to NEXT_RUN_C04.md and NEXT_RUN_C05.md.** They are ready examples of a confirmation. Use them, improve them or replace them. If you change one, save your own version before it runs.
 
-## Goal C: remember every verdict (paper 5, Verdict Memory)
+## Goal C: keep improving without breaking what works (paper 5, Verdict Memory)
 
-**Claim.** A system that keeps the verdicts on its answers, and not only their scores, never loses what works. It can also give its next model better material to learn from.
+**Claim.** A system that improves itself keeps breaking things that it could already do. If it remembers every verdict it has ever received, and accepts a change only if the change agrees with all of them, it breaks almost nothing, needs far fewer checks, and ends up ahead.
 
-**What would convince a reader.** A closed loop in which each model learns from the answers that its own system confirmed. After several rounds the system with verdicts solves the most problems, loses almost none, and its model is also the best on new problems.
+**What would convince a reader.** Real software. A strong open model keeps improving a real codebase, or its own agent code, over many rounds, while new tests and new requirements arrive over time. We count how many working features break, how many checks each method pays for, and how much works at the end. Verdict Memory breaks almost nothing and ends clearly ahead of a system that keeps the version with the best score. The same holds for a second model or a second kind of task.
 
-**What we know against it.** So far its model did worse on new problems (28.4 against 36.1%), probably because it read the same stored answers again and again. NEXT_RUN_L6.md tests one remedy. Run it as written. If it does not work, look for a better way to choose what the model learns from, and confirm that.
+**What we know so far.** On small programming problems, run L6 is done and need not be repeated. After six rounds the memory had lost 0.6 working answers out of 512 problems, the best score 36 and no memory about 100. It solved more than no memory with about a third of the checks.
+
+**What we know against it.**
+- Keeping the best score solved about as many of those problems (341 against 345) with as many checks. We need a setting where a broken feature really costs something, and we need to know when it does not.
+- A plain regression suite, which runs all old tests again after every change, also breaks little. It is the rival that every engineer will name. The memory has to match it with far fewer checks, or do something that it cannot.
+- Tests can be flaky, and requirements can change, so that an old verdict becomes wrong. Find out what the memory does then.
+- On new problems its model was level with no memory (37.2 against 35.3%, within the noise). It was ahead of the best score, but that rule trained on stored answers and ours on new ones. Best score with training on new answers is a small run that would settle where this lead comes from.
+
+**How to search.** This goal is open on purpose. Spend about a third of the budget on several different settings, each small: for example repositories with a long history of commits and tests, a program that grows by one requirement at a time, or an agent that edits its own tools. First measure how often each setting breaks working features without any memory. Where little breaks, there is nothing to win. Then put the rest into the one or two best settings, and confirm once on fresh repositories or problems. Report the settings that you dropped and why. Model-written programs run only in a sandbox without network or credentials.
 
 ## What to send back
 
