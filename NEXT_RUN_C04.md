@@ -2,7 +2,9 @@
 
 Give this text to Claude on the machine with the GPU cluster.
 
-Stage C04 for Version Routing, 25 December 2026, written before any of these loops. Question: when a strong model improves one instruction for a mix of different skills, does routing over all versions beat shipping one winner? In C02 routing was level with one winner on two single tasks with this model. Here the questions need different skills, many of them have no fixed set of answers that a word classifier could learn, and answers have room to finish.
+This is the second version of the plan, 25 December 2026, written the same day and before any of these loops. Only point 8 has changed: the planned tests use the router of the paper without the guard, because with 600 calibration questions the guard would turn down true gains of up to about five points.
+
+Stage C04 for Version Routing. Question: when a strong model improves one instruction for a mix of different skills, does routing over all versions beat shipping one winner? In C02 routing was level with one winner on two single tasks with this model. Here the questions need different skills, many of them have no fixed set of answers that a word classifier could learn, and answers have room to finish.
 
 1. Save this text with its SHA256 and the time before the first loop. If something here does not fit the code or the data, stop and tell the user. Do not guess.
 
@@ -18,10 +20,10 @@ Stage C04 for Version Routing, 25 December 2026, written before any of these loo
 
 7. Save the list of versions with its SHA256. Then score every version on the 600 calibration questions, save the table with its SHA256, and only then on the 1,260 test questions. Do not compare any policies on the cluster.
 
-8. The analysis is fixed and runs on the writer's side. The script has the SHA256 22d00ec49ad3501013561e6f5dc50b1251fd74f1afc771e5e3ad5ddbab09b56a. The router is the one of the paper, fitted on the calibration questions only. New is a guard, fixed here: route only if the cross-validated gain over one winner on the calibration questions is larger than two standard errors, otherwise ship one winner. Planned tests, with 97.5% intervals over questions within tasks:
-   - Guarded routing over all versions beats one winner.
-   - Guarded routing over all versions beats guarded routing over the shipped versions.
-   - Also reported, whatever they show: the original, routing without the guard, a word classifier, the best single version chosen on the test questions, the best version for each task when the task is known, and all results by task.
+8. The analysis is fixed and runs on the writer's side. The script has the SHA256 c0d494965ec04e115d16d5a5dabb12069fa943da93c5ed2f0f83488ea4dc6a2d. The router is the one of the paper, fitted on the calibration questions only. Planned tests, with 97.5% intervals over questions within tasks:
+   - Routing over all versions beats one winner.
+   - Routing over all versions beats routing over the shipped versions.
+   - Also reported, whatever they show: the original, routing with a guard (route only if the cross-validated gain over one winner is larger than two standard errors), a word classifier, the best single version chosen on the test questions, the best version for each task when the task is known, and all results by task.
    - Expectation: a gain if edits help one task and hurt another. It fails if one instruction serves all tasks, or if the original is already as good as the edits. The mix of tasks makes routing easier than a single task does, and the paper will say so.
 
 9. Report everything, whatever comes out. No loop, version, task or question is added, dropped or repeated because of its result. If a job fails, say so and run it again with the same seed.
