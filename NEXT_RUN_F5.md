@@ -29,7 +29,7 @@ Stage F5 for paper 4 (itemized feedback), 24 December 2026, written before any o
 7. Upload one ZIP with SHA256SUMS.txt to the same private, login-protected Vercel project as before, not to GitHub.
    - f5-answers.csv, one row for every critic, seed, round and test puzzle, round 1 included: seed, critic, round, id, length, missed (1 if all four drafts were wrong), broken (number of rules that the final order breaks).
    - f5-attempts.csv, one row for every critic, seed, round from 2 to 6 and new puzzle: seed, critic, round, puzzle, order, passed (one character for each rule, 1 if it holds and 0 if not), drawn (the numbers of the four drawn rules with spaces between them, empty for `local` and `likelihood`).
-   - f5-puzzles (rules and designed orders of every new puzzle), f5-critics.csv (row, seed, critic, round) and f5-probs.npz (critics by conditions of the test drafts, in the order of f4-conditions.csv), f5-costs.csv, f5-curves.csv and f5-jobs.csv.
+   - f5-puzzles (rules and designed orders of every new puzzle), f5-critics.csv (row, seed, critic, round) and f5-probs.npz (critics by conditions of the test drafts, in the order of f4-conditions.csv), f5-costs.csv, f5-curves.csv and f5-jobs.csv (with the hash of every adapter). Keep the adapters on the cluster.
    - f5-recipe.md: the exact loss of the preference critic of NEXT_BITS (`paired`), copied from the training code, and everything in the recipe that differs from this text.
 
 Size: 24 runs of five rounds, 120 fits. By the earlier jobs, a run needs about 9 minutes of training and 9 minutes of scoring on an H100, so about 7 H100 hours in total, or about 25 minutes with loading if the 24 runs go side by side. The search runs about 700,000 times on the CPU.
